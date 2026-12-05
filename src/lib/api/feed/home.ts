@@ -1,5 +1,4 @@
 import {type Client} from '@atproto/lex'
-import {type AtUriString} from '@atproto/syntax'
 
 import {DISCOVER_FEED_URI} from '#/lib/constants'
 import {type app} from '#/lexicons'
@@ -52,7 +51,7 @@ export class HomeFeedAPI implements FeedAPI {
     this.following = new FollowingFeedAPI({client})
     this.discover = new CustomFeedAPI({
       client,
-      feedParams: {feed: DISCOVER_FEED_URI as AtUriString},
+      feedParams: {feed: DISCOVER_FEED_URI},
     })
     this.userInterests = userInterests
   }
@@ -61,7 +60,7 @@ export class HomeFeedAPI implements FeedAPI {
     this.following = new FollowingFeedAPI({client: this.client})
     this.discover = new CustomFeedAPI({
       client: this.client,
-      feedParams: {feed: DISCOVER_FEED_URI as AtUriString},
+      feedParams: {feed: DISCOVER_FEED_URI},
       userInterests: this.userInterests,
     })
     this.usingDiscover = false

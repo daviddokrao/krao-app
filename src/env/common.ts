@@ -129,6 +129,28 @@ export const KRAO_LINK_PREVIEW_URL: string =
   process.env.EXPO_PUBLIC_KRAO_LINK_PREVIEW_URL || KRAO_INDEXER_URL
 
 /**
+ * Krao's favicon service (`/v1/favicon?url=`, a PNG of at most 64px), used when
+ * a profile link is added. Unset by default: no icon is stored for new links.
+ */
+export const KRAO_LINK_FAVICON_URL: string =
+  process.env.EXPO_PUBLIC_KRAO_LINK_FAVICON_URL || ''
+
+/**
+ * Krao's Safelink lookup (`/safelink/check?u=`), asked when a profile link is
+ * added. Unset by default: links are not checked on save.
+ */
+export const KRAO_SAFELINK_URL: string =
+  process.env.EXPO_PUBLIC_KRAO_SAFELINK_URL || ''
+
+/**
+ * Krao's image CDN origin, which serves a profile link's stored favicon blob
+ * (`/img/avatar_thumbnail/plain/<did>/<cid>@png`). Unset by default: such
+ * icons fall back to a globe.
+ */
+export const KRAO_IMG_CDN_URL: string =
+  process.env.EXPO_PUBLIC_KRAO_IMG_CDN_URL || ''
+
+/**
  * Krao's GIF service (the indexer): relays Tenor/Klipy media and forwards GIF
  * search. Search needs an API key on the server, so the GIF picker only shows
  * when KRAO_GIF_SEARCH is enabled.
@@ -137,6 +159,14 @@ export const KRAO_GIF_URL: string =
   process.env.EXPO_PUBLIC_KRAO_GIF_URL || KRAO_INDEXER_URL
 export const KRAO_GIF_SEARCH: boolean =
   process.env.EXPO_PUBLIC_KRAO_GIF_SEARCH === 'true'
+
+/**
+ * The trending topics home screen widget (native only) reads the trends
+ * service and is branded for it. Off unless Krao runs that service; app.config.js
+ * reads the same variable to include the widget extension in a build.
+ */
+export const KRAO_TRENDING_WIDGET: boolean =
+  process.env.EXPO_PUBLIC_KRAO_TRENDING_WIDGET === 'true'
 
 /**
  * Krao's post embed service (a bskyembed deployment). "Embed post" is hidden
@@ -251,6 +281,16 @@ export const GROWTHBOOK_CLIENT_KEY: string =
  * Sentry DSN for telemetry
  */
 export const SENTRY_DSN: string | undefined = process.env.EXPO_PUBLIC_SENTRY_DSN
+
+/**
+ * Sentry release name. Sentry only compares releases by version when they're
+ * named `package@version` - a bare version gets ordered by when its release
+ * record was created, which makes "resolved in release" regress on events
+ * from older builds. The package matches the native SDK's default release
+ * name. Source map uploads must use the same name, see `SENTRY_RELEASE` in
+ * the CI workflows, `Dockerfile` and `scripts/post-web-build.js`.
+ */
+export const SENTRY_RELEASE = `xyz.blueskyweb.app@${RELEASE_VERSION}`
 
 /**
  * Bitdrift API key. If undefined, Bitdrift should be disabled.

@@ -1,4 +1,4 @@
-import {type JSX, useCallback, useRef} from 'react'
+import {type JSX, useCallback, useEffect, useRef} from 'react'
 import * as Linking from 'expo-linking'
 import * as Notifications from 'expo-notifications'
 import {Referrer} from '@bsky.app/expo-bluesky-swiss-army'
@@ -13,13 +13,14 @@ import {
   createNavigationContainerRef,
   DarkTheme,
   DefaultTheme,
-  type LinkingOptions,
+  type NavigationAction,
   NavigationContainer,
   StackActions,
 } from '@react-navigation/native'
+import {useQueryClient} from '@tanstack/react-query'
 
 import {timeout} from '#/lib/async/timeout'
-import {BRAND, BRAND_NAME, webUrl} from '#/lib/brand'
+import {BRAND, BRAND_NAME} from '#/lib/brand'
 import {useAccountSwitcher} from '#/lib/hooks/useAccountSwitcher'
 import {useColorSchemeStyle} from '#/lib/hooks/useColorSchemeStyle'
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
@@ -27,34 +28,49 @@ import {
   type ChatNotificationPayload,
   getNotificationPayload,
   isChatNotificationPayload,
+  isModerationNotificationPayload,
   notificationToURL,
   storePayloadForAccountSwitch,
+  takeStoredModerationPush,
 } from '#/lib/hooks/useNotificationHandler'
 import {useWebScrollRestoration} from '#/lib/hooks/useWebScrollRestoration'
+import {moderationPushDestination} from '#/lib/notifications/moderation'
 import {useCallOnce} from '#/lib/once'
-import {buildStateObject, getCurrentRoute} from '#/lib/routes/helpers'
-import {expandProfilePath, shortenProfilePath} from '#/lib/routes/shortProfile'
+import {getCurrentRoute, getTabState, TabState} from '#/lib/routes/helpers'
+import {getNavigationActionFromPath, LINKING} from '#/lib/routes/linking'
 import {
-  type AllNavigatorParams,
+  getCommonNavigationAction,
+  getMessagesNavigationAction,
+  getTabNavigationAction,
+  getTabResetAction,
+} from '#/lib/routes/navigation'
+import {type SidebarTab} from '#/lib/routes/tab-to-nav-item'
+import {
   type BottomTabNavigatorParams,
+  type CommonNavigationDestination,
+  type CommonNavigatorParams,
   type FlatNavigatorParams,
   type HomeTabNavigatorParams,
   type MessagesTabNavigatorParams,
   type MyProfileTabNavigatorParams,
   type NotificationsTabNavigatorParams,
-  type RouteParams,
+  type RootNavigatorParams,
   type SearchTabNavigatorParams,
-  type State,
 } from '#/lib/routes/types'
 import {bskyTitle} from '#/lib/strings/headings'
-import {CHAT_INVITE_CODE_REGEX} from '#/lib/strings/url-helpers'
+import {emitSoftReset} from '#/state/events'
 import {useUnreadNotifications} from '#/state/queries/notifications/unread'
 import {useSession} from '#/state/session'
-import {useLoggedOutViewControls} from '#/state/shell/logged-out'
+import {useOnboardingState} from '#/state/shell'
+import {
+  useLoggedOutView,
+  useLoggedOutViewControls,
+} from '#/state/shell/logged-out'
 import {
   shouldRequestEmailConfirmation,
   snoozeEmailConfirmationPrompt,
 } from '#/state/shell/reminders'
+import {useShellLayout} from '#/state/shell/shell-layout'
 import {useCloseAllActiveElements} from '#/state/util'
 import {CommunityGuidelinesScreen} from '#/view/screens/CommunityGuidelines'
 import {CopyrightPolicyScreen} from '#/view/screens/CopyrightPolicy'
@@ -65,7 +81,6 @@ import {ModerationBlockedAccounts} from '#/view/screens/ModerationBlockedAccount
 import {ModerationModlistsScreen} from '#/view/screens/ModerationModlists'
 import {ModerationMutedAccounts} from '#/view/screens/ModerationMutedAccounts'
 import {NotFoundScreen} from '#/view/screens/NotFound'
-import {NotificationsScreen} from '#/view/screens/Notifications'
 import {PostThreadScreen} from '#/view/screens/PostThread'
 import {PrivacyPolicyScreen} from '#/view/screens/PrivacyPolicy'
 import {ProfileScreen} from '#/view/screens/Profile'
@@ -74,7 +89,10 @@ import {SupportScreen} from '#/view/screens/Support'
 import {TermsOfServiceScreen} from '#/view/screens/TermsOfService'
 import {BottomBar} from '#/view/shell/bottom-bar/BottomBar'
 import {createNativeStackNavigatorWithAuth} from '#/view/shell/createNativeStackNavigatorWithAuth'
+import {DesktopLeftNav} from '#/view/shell/desktop/LeftNav'
+import {getNativeTabBarVisibility} from '#/view/shell/nativeTabBarVisibility'
 import {AtmosphereScreen} from '#/screens/Atmosphere'
+import {AtmosphereActivityListScreen} from '#/screens/Atmosphere/ActivityList'
 import {BookmarksScreen} from '#/screens/Bookmarks'
 import {CustomFeedScreen} from '#/screens/CustomFeed'
 import {CustomFeedLikedByScreen} from '#/screens/CustomFeed/CustomFeedLikedBy'
@@ -96,6 +114,7 @@ import {ModerationInboxNoticeDetailsScreen} from '#/screens/ModerationInbox/Noti
 import {ModerationInboxReportDetailsScreen} from '#/screens/ModerationInbox/Report'
 import {ModerationInboxSettingsScreen} from '#/screens/ModerationInbox/Settings'
 import {Screen as ModerationInteractionSettings} from '#/screens/ModerationInteractionSettings'
+import {NotificationsScreen} from '#/screens/Notifications'
 import {NotificationsActivityListScreen} from '#/screens/Notifications/ActivityList'
 import {PostLikedByScreen} from '#/screens/Post/PostLikedBy'
 import {PostQuotesScreen} from '#/screens/Post/PostQuotes'
@@ -137,14 +156,14 @@ import {
 import {Wizard} from '#/screens/StarterPack/Wizard'
 import TopicScreen from '#/screens/Topic'
 import {VideoFeed} from '#/screens/VideoFeed'
-import {type Theme, useTheme} from '#/alf'
+import {type Theme, useBreakpoints, useTheme} from '#/alf'
 import {
   EmailDialogScreenID,
   useEmailDialogControl,
 } from '#/components/dialogs/EmailDialog'
 import {useAnalytics} from '#/analytics'
 import {setNavigationMetadata} from '#/analytics/metadata'
-import {IS_LIQUID_GLASS, IS_NATIVE, IS_WEB, KRAO_WEB_URL} from '#/env'
+import {IS_ANDROID, IS_LIQUID_GLASS, IS_NATIVE, IS_WEB} from '#/env'
 import {AdminHubScreen} from '#/features/admin/AdminHubScreen'
 import {AuditLogScreen} from '#/features/admin/AuditLogScreen'
 import {RolesScreen} from '#/features/admin/RolesScreen'
@@ -168,13 +187,14 @@ import {MyMembershipsScreen} from '#/features/membership/MyMembershipsScreen'
 import {MiniAppsAdminScreen} from '#/features/miniapp/MiniAppsAdminScreen'
 import {MiniAppScreen} from '#/features/miniapp/MiniAppScreen'
 import {MiniAppsScreen} from '#/features/miniapp/MiniAppsScreen'
+import {PostImageScreen} from '#/features/postImage'
 import {RewardsAdminScreen} from '#/features/referral/admin/RewardsAdminScreen'
 import {JoinScreen} from '#/features/referral/JoinScreen'
 import {ReferralScreen} from '#/features/referral/ReferralScreen'
 import {TokenScreen} from '#/features/token/TokenScreen'
 import {router} from '#/routes'
 
-const navigationRef = createNavigationContainerRef<AllNavigatorParams>()
+const navigationRef = createNavigationContainerRef<RootNavigatorParams>()
 
 const HomeTab = createNativeStackNavigatorWithAuth<HomeTabNavigatorParams>()
 const SearchTab = createNativeStackNavigatorWithAuth<SearchTabNavigatorParams>()
@@ -184,6 +204,7 @@ const MyProfileTab =
   createNativeStackNavigatorWithAuth<MyProfileTabNavigatorParams>()
 const MessagesTab =
   createNativeStackNavigatorWithAuth<MessagesTabNavigatorParams>()
+const SecondaryTab = createNativeStackNavigatorWithAuth<CommonNavigatorParams>()
 const Flat = createNativeStackNavigatorWithAuth<FlatNavigatorParams>()
 const Tab = createBottomTabNavigator<BottomTabNavigatorParams>()
 
@@ -204,7 +225,12 @@ function commonScreens(Stack: typeof Flat, unreadCountLabel?: string) {
       <Stack.Screen
         name="Atmosphere"
         getComponent={() => AtmosphereScreen}
-        options={{title: title(msg`Atmosphere`)}}
+        options={{title: title(msg`Atmosphere`), requireAuth: true}}
+      />
+      <Stack.Screen
+        name="AtmosphereActivityList"
+        getComponent={() => AtmosphereActivityListScreen}
+        options={{title: title(msg`Activity`), requireAuth: true}}
       />
       <Stack.Screen
         name="Lists"
@@ -351,6 +377,21 @@ function commonScreens(Stack: typeof Flat, unreadCountLabel?: string) {
         options={({route}) => ({
           title: title(msg`Post by @${route.params.name}`),
         })}
+      />
+      <Stack.Screen
+        name="PostImage"
+        getComponent={() => PostImageScreen}
+        options={{
+          title: title(msg`Share as image`),
+          requireAuth: true,
+          /*
+           * Covers the tab bar, so the share button sits at the bottom. Only
+           * iOS presents it over the bar; Android hides the bar instead (see
+           * `NativeTabBar`).
+           */
+          presentation: 'fullScreenModal',
+          animation: 'slide_from_bottom',
+        }}
       />
       <Stack.Screen
         name="PostLikedBy"
@@ -821,7 +862,7 @@ function TabsNavigator({
 }) {
   const tabBar = useCallback(
     (props: JSX.IntrinsicAttributes & BottomTabBarProps) => (
-      <BottomBar {...props} />
+      <NativeTabBar {...props} />
     ),
     [],
   )
@@ -847,8 +888,121 @@ function TabsNavigator({
         name="MyProfileTab"
         getComponent={() => MyProfileTabNavigator}
       />
+      <Tab.Screen
+        name="AtmosphereTab"
+        getComponent={() => AtmosphereTabNavigator}
+      />
+      <Tab.Screen name="FeedsTab" getComponent={() => FeedsTabNavigator} />
+      <Tab.Screen name="ListsTab" getComponent={() => ListsTabNavigator} />
+      <Tab.Screen
+        name="BookmarksTab"
+        getComponent={() => BookmarksTabNavigator}
+      />
+      <Tab.Screen
+        name="SettingsTab"
+        getComponent={() => SettingsTabNavigator}
+      />
     </Tab.Navigator>
   )
+}
+
+function SecondaryTabNavigator({
+  initialRouteName,
+}: {
+  initialRouteName: keyof CommonNavigatorParams
+}) {
+  const t = useTheme()
+  return (
+    <SecondaryTab.Navigator
+      screenOptions={screenOptions(t)}
+      initialRouteName={initialRouteName}>
+      {commonScreens(SecondaryTab as typeof Flat)}
+    </SecondaryTab.Navigator>
+  )
+}
+
+function AtmosphereTabNavigator() {
+  return <SecondaryTabNavigator initialRouteName="Atmosphere" />
+}
+
+function FeedsTabNavigator() {
+  return <SecondaryTabNavigator initialRouteName="Feeds" />
+}
+
+function ListsTabNavigator() {
+  return <SecondaryTabNavigator initialRouteName="Lists" />
+}
+
+function BookmarksTabNavigator() {
+  return <SecondaryTabNavigator initialRouteName="Bookmarks" />
+}
+
+function SettingsTabNavigator() {
+  return <SecondaryTabNavigator initialRouteName="Settings" />
+}
+
+function NativeTabBar(props: BottomTabBarProps) {
+  const {gtMobile} = useBreakpoints()
+  const {hasSession, currentAccount} = useSession()
+  const onboardingState = useOnboardingState()
+  const {showLoggedOut} = useLoggedOutView()
+  const {footerHeight} = useShellLayout()
+  const currentRouteName = getCurrentRoute(props.state).name
+  const {showTabletSidebar, hideTabBar} = getNativeTabBarVisibility({
+    gtMobile,
+    hasSession,
+    signupQueued: !!currentAccount?.signupQueued,
+    showLoggedOut,
+    onboardingActive: onboardingState.isActive,
+    isVideoFeed: currentRouteName === 'VideoFeed',
+    isFullScreen: IS_ANDROID && currentRouteName === 'PostImage',
+  })
+
+  useEffect(() => {
+    if (showTabletSidebar || hideTabBar) {
+      footerHeight.set(0)
+    }
+  }, [showTabletSidebar, hideTabBar, footerHeight])
+
+  const onNavigateTab = (tab: SidebarTab) => {
+    const state = props.navigation.getState()
+    const tabState = getTabState(state, tab)
+    if (tabState === TabState.InsideAtRoot) {
+      emitSoftReset()
+    } else if (tabState === TabState.Inside) {
+      const target = state.routes.find(route => route.name === `${tab}Tab`)
+        ?.state?.key
+      if (target) {
+        props.navigation.dispatch({
+          ...StackActions.popToTop(),
+          target,
+        })
+      } else {
+        props.navigation.reset({
+          index: 0,
+          routes: [{name: `${tab}Tab`}],
+        })
+      }
+    } else {
+      // The tab navigator route names mirror the shared navigation tab names.
+      props.navigation.navigate(`${tab}Tab`)
+    }
+  }
+
+  if (hideTabBar) {
+    return null
+  }
+
+  if (showTabletSidebar) {
+    return (
+      <DesktopLeftNav
+        routeName={currentRouteName}
+        onNavigateTab={onNavigateTab}
+      />
+    )
+  }
+
+  return <BottomBar {...props} />
 }
 
 function screenOptions(t: Theme) {
@@ -861,18 +1015,20 @@ function screenOptions(t: Theme) {
 
 function HomeTabNavigator() {
   const t = useTheme()
+  const {gtMobile} = useBreakpoints()
 
-  const BLURRED_SCROLL_EDGE_EFFECT = IS_LIQUID_GLASS
-    ? ({
-        headerShown: true,
-        headerTransparent: true,
-        headerTitle: '',
-        headerBackVisible: false,
-        scrollEdgeEffects: {
-          top: 'soft',
-        },
-      } as const)
-    : {}
+  const BLURRED_SCROLL_EDGE_EFFECT =
+    IS_LIQUID_GLASS && !gtMobile
+      ? ({
+          headerShown: true,
+          headerTransparent: true,
+          headerTitle: '',
+          headerBackVisible: false,
+          scrollEdgeEffects: {
+            top: 'soft',
+          },
+        } as const)
+      : {}
 
   return (
     <HomeTab.Navigator screenOptions={screenOptions(t)} initialRouteName="Home">
@@ -1006,93 +1162,14 @@ const FlatNavigator = ({
   )
 }
 
-/**
- * The RoutesContainer should wrap all components which need access
- * to the navigation context.
- */
-
-const LINKING = {
-  // TODO figure out what we are going to use
-  // note: `bluesky://` is what is used in app.config.js
-  prefixes: [
-    `${BRAND.app.scheme}://`,
-    'bsky://',
-    'bluesky://',
-    webUrl(),
-    ...(KRAO_WEB_URL === webUrl() ? [] : [KRAO_WEB_URL]),
-  ],
-
-  getPathFromState(state: State) {
-    // find the current node in the navigation tree
-    const node = getCurrentRoute(state)
-
-    // build the path
-    const route = router.matchName(node.name)
-    if (typeof route === 'undefined') {
-      return '/' // default to home
-    }
-    return shortenProfilePath(route.build((node.params || {}) as RouteParams))
-  },
-
-  getStateFromPath(path: string) {
-    // Short profile URLs (`/lan/post/x`) map onto the /profile routes
-    path = expandProfilePath(path)
-    const [name, params] = router.matchPath(path)
-
-    // Any time we receive a url that starts with `intent/` we want to ignore it here. It will be handled in the
-    // intent handler hook. We should check for the trailing slash, because if there isn't one then it isn't a valid
-    // intent
-    // On web, there is no route state that's created by default, so we should initialize it as the home route. On
-    // native, since the home tab and the home screen are defined as initial routes, we don't need to return a state
-    // since it will be created by react-navigation.
-    if (path.includes('intent/')) {
-      if (IS_NATIVE) return
-      return buildStateObject('Flat', 'Home', params)
-    }
-
-    // Chat invite URLs (`/chat/:code`) are handled by `useIntentHandler`, which
-    // opens the GroupChatJoinDialog (or the logged-out join flow). Route the
-    // path to Home so the dialog overlays Home instead of NotFound. On native,
-    // react-navigation strips the `bluesky://` prefix and passes the path
-    // without a leading slash, so normalize before matching.
-    const normalizedPath = path.startsWith('/') ? path : `/${path}`
-    if (CHAT_INVITE_CODE_REGEX.test(normalizedPath.split('?')[0])) {
-      if (IS_NATIVE) {
-        return buildStateObject('HomeTab', 'Home', params)
-      }
-      return buildStateObject('Flat', 'Home', params)
-    }
-
-    if (IS_NATIVE) {
-      if (name === 'Search') {
-        return buildStateObject('SearchTab', 'Search', params)
-      }
-      if (name === 'Notifications') {
-        return buildStateObject('NotificationsTab', 'Notifications', params)
-      }
-      if (name === 'Home') {
-        return buildStateObject('HomeTab', 'Home', params)
-      }
-      if (name === 'Messages') {
-        return buildStateObject('MessagesTab', 'Messages', params)
-      }
-      // if the path is something else, like a post, profile, or even settings, we need to initialize the home tab as pre-existing state otherwise the back button will not work
-      return buildStateObject('HomeTab', name, params, [
-        {
-          name: 'Home',
-          params: {},
-        },
-      ])
-    } else {
-      const res = buildStateObject('Flat', name, params)
-      return res
-    }
-  },
-} satisfies LinkingOptions<AllNavigatorParams>
-
 let didHandlePushNotificationEntry = false
 
-function RoutesContainer({children}: React.PropsWithChildren<{}>) {
+/** Wrap components that need access to the navigation context. */
+function RoutesContainer({
+  children,
+  restricted = false,
+}: React.PropsWithChildren<{restricted?: boolean}>) {
+  const queryClient = useQueryClient()
   const ax = useAnalytics()
   // eslint-disable-next-line react-compiler/react-compiler
   const notyLogger = ax.logger.useChild(ax.logger.Context.Notifications)
@@ -1133,18 +1210,13 @@ function RoutesContainer({children}: React.PropsWithChildren<{}>) {
       ) {
         // chat-added-to-group routes to the convo because the recipient was
         // just added and now has access.
-        // @ts-expect-error nested navigators aren't typed -sfn
-        void navigate('MessagesTab', {
-          screen: 'Messages',
-          params: {
-            pushToConversation: payload.convoId,
-          },
-        })
+        void dispatchNavigationAction(
+          getMessagesNavigationAction({pushToConversation: payload.convoId}),
+        )
       } else {
         // chat-removed-from-group, chat-join-request-rejected: the convo is
         // no longer accessible to the recipient, so just open the list.
-        // @ts-expect-error nested navigators aren't typed -sfn
-        void navigate('MessagesTab', {screen: 'Messages'})
+        void dispatchNavigationAction(getMessagesNavigationAction())
       }
     },
   )
@@ -1166,10 +1238,6 @@ function RoutesContainer({children}: React.PropsWithChildren<{}>) {
     const notificationResponse = Notifications.getLastNotificationResponse()
 
     if (notificationResponse) {
-      notyLogger.debug(`handlePushNotificationEntry: response`, {
-        response: notificationResponse,
-      })
-
       // Clear the last notification response to ensure it's not used again
       try {
         Notifications.clearLastNotificationResponse()
@@ -1182,24 +1250,39 @@ function RoutesContainer({children}: React.PropsWithChildren<{}>) {
 
       const payload = getNotificationPayload(notificationResponse.notification)
 
+      if (payload && !isModerationNotificationPayload(payload)) {
+        notyLogger.debug(`handlePushNotificationEntry: response`, {
+          response: notificationResponse,
+        })
+      }
+
       if (payload) {
         ax.metric('notifications:openApp', {
           reason: payload.reason,
           causedBoot: true,
         })
 
-        if (isChatNotificationPayload(payload)) {
+        if (isModerationNotificationPayload(payload)) {
+          if (payload.recipientDid !== currentAccount?.did) {
+            storePayloadForAccountSwitch(payload)
+            closeAllActiveElements()
+            const account = accounts.find(a => a.did === payload.recipientDid)
+            if (account) void onPressSwitchAccount(account, 'Notification')
+            else setShowLoggedOut(true)
+          } else {
+            void navigate(moderationPushDestination(payload))
+          }
+        } else if (isChatNotificationPayload(payload)) {
           handleChatNotification(payload)
         } else {
           const path = notificationToURL(payload)
 
           if (path === '/notifications') {
-            resetToTab('NotificationsTab')
+            resetToTab('Notifications')
             notyLogger.debug(`handlePushNotificationEntry: default navigate`)
           } else if (path) {
             const [screen, params] = router.matchPath(path)
-            // @ts-expect-error nested navigators aren't typed -sfn
-            void navigate('HomeTab', {screen, params})
+            void navigateToPath(path)
             notyLogger.debug(`handlePushNotificationEntry: navigate`, {
               screen,
               params,
@@ -1218,6 +1301,16 @@ function RoutesContainer({children}: React.PropsWithChildren<{}>) {
     })
     previousScreen.current = currentScreen
 
+    const pendingModerationPush = takeStoredModerationPush(currentAccount?.did)
+    if (pendingModerationPush) {
+      void queryClient.invalidateQueries({
+        queryKey: [
+          'moderation-inbox',
+          {did: pendingModerationPush.recipientDid},
+        ],
+      })
+      void navigate(moderationPushDestination(pendingModerationPush))
+    }
     handlePushNotificationEntry()
 
     ax.metric('router:navigate', {})
@@ -1255,7 +1348,7 @@ function RoutesContainer({children}: React.PropsWithChildren<{}>) {
   return (
     <NavigationContainer
       ref={navigationRef}
-      linking={LINKING}
+      linking={restricted ? undefined : LINKING}
       theme={theme}
       onStateChange={() => {
         const currentScreen = getCurrentRouteName()
@@ -1288,15 +1381,35 @@ function getCurrentRouteName() {
   }
 }
 
+function isNavigationReady() {
+  return navigationRef.isReady()
+}
+
 /**
  * These helpers can be used from outside of the RoutesContainer
  * (eg in the state models).
  */
 
-function navigate<K extends keyof AllNavigatorParams>(
-  name: K,
-  params?: AllNavigatorParams[K],
-) {
+function navigate(destination: CommonNavigationDestination) {
+  const state = navigationRef.isReady()
+    ? navigationRef.getRootState()
+    : undefined
+  if (state?.routeNames.includes(destination.name)) {
+    return dispatchNavigationAction(
+      CommonActions.navigate(destination.name, destination.params),
+    )
+  }
+  return dispatchNavigationAction(getCommonNavigationAction(destination, state))
+}
+
+/** Reuse the container's linking rules for notification URLs. */
+function navigateToPath(path: string) {
+  const action = getNavigationActionFromPath(path)
+  if (action) return dispatchNavigationAction(action)
+  return Promise.resolve()
+}
+
+function dispatchNavigationAction(action: NavigationAction) {
   if (navigationRef.isReady()) {
     return Promise.race([
       new Promise<void>(resolve => {
@@ -1306,8 +1419,7 @@ function navigate<K extends keyof AllNavigatorParams>(
         }
         navigationRef.addListener('state', handler)
 
-        // @ts-expect-error I don't know what would make typescript happy but I have a life -prf
-        navigationRef.navigate(name, params)
+        navigationRef.dispatch(action)
       }),
       timeout(1e3),
     ])
@@ -1315,11 +1427,9 @@ function navigate<K extends keyof AllNavigatorParams>(
   return Promise.resolve()
 }
 
-function resetToTab(
-  tabName: 'HomeTab' | 'SearchTab' | 'MessagesTab' | 'NotificationsTab',
-) {
+function resetToTab(tabName: 'Home' | 'Search' | 'Messages' | 'Notifications') {
   if (navigationRef.isReady()) {
-    void navigate(tabName)
+    void dispatchNavigationAction(getTabNavigationAction(tabName))
     if (navigationRef.canGoBack()) {
       navigationRef.dispatch(StackActions.popToTop()) //we need to check .canGoBack() before calling it
     }
@@ -1329,12 +1439,7 @@ function resetToTab(
 // returns a promise that resolves after the state reset is complete
 function reset(): Promise<void> {
   if (navigationRef.isReady()) {
-    navigationRef.dispatch(
-      CommonActions.reset({
-        index: 0,
-        routes: [{name: IS_NATIVE ? 'HomeTab' : 'Home'}],
-      }),
-    )
+    navigationRef.dispatch(getTabResetAction('Home'))
     return Promise.race([
       timeout(1e3),
       new Promise<void>(resolve => {
@@ -1352,7 +1457,9 @@ function reset(): Promise<void> {
 
 export {
   FlatNavigator,
+  isNavigationReady,
   navigate,
+  navigateToPath,
   reset,
   resetToTab,
   RoutesContainer,

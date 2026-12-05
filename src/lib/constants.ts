@@ -1,6 +1,6 @@
 import {type Insets, Platform} from 'react-native'
 import {type Service} from '@atproto/lex'
-import {AtUri} from '@atproto/syntax'
+import {AtUri, type AtUriString} from '@atproto/syntax'
 
 import {brandUrl} from '#/lib/brand'
 import {
@@ -12,6 +12,7 @@ import {
   KRAO_EMBED_URL,
   KRAO_GIF_URL,
   KRAO_LABELER,
+  KRAO_LINK_FAVICON_URL,
   KRAO_LINK_PREVIEW_URL,
   KRAO_SITE_URL,
   KRAO_VIDEO_DID,
@@ -69,6 +70,7 @@ export function FEEDBACK_FORM_URL(_account: {
 
 export const MAX_DISPLAY_NAME = 64
 export const MAX_DESCRIPTION = 256
+export const MAX_PRONOUNS = 20
 
 export const MAX_GRAPHEME_LENGTH = 300
 
@@ -83,6 +85,9 @@ export const MAX_GROUP_NAME_GRAPHEME_LENGTH = 50
 export const MAX_ALT_TEXT = 2000
 
 export const MAX_REPORT_REASON_GRAPHEME_LENGTH = 2000
+
+/** Moderation inbox badges display 99+ at or above this unread count. */
+export const UNREAD_NOTIFICATION_CAP = 100
 
 export function IS_TEST_USER(handle?: string) {
   return handle && handle?.endsWith('.test')
@@ -105,6 +110,16 @@ export const IMAGE_SIZE_CONFIG_2K_1MB = {
 /** Krao's link preview service (cardyb-compatible, see KRAO_LINK_PREVIEW_URL) */
 export function LINK_META_PROXY(_serviceUrl: string) {
   return `${KRAO_LINK_PREVIEW_URL}/v1/extract?url=`
+}
+
+/**
+ * Serves a page's favicon as a PNG, at most 64px. Undefined unless Krao runs
+ * such a service (EXPO_PUBLIC_KRAO_LINK_FAVICON_URL).
+ */
+export function LINK_FAVICON_PROXY(): string | undefined {
+  return KRAO_LINK_FAVICON_URL
+    ? `${KRAO_LINK_FAVICON_URL}/v1/favicon?url=`
+    : undefined
 }
 
 export const STATUS_PAGE_URL = `${brandUrl('status')}/`
@@ -135,7 +150,7 @@ export const BSKY_FEED_OWNER_DIDS: string[] = []
  * only know feeds by DID.
  */
 // oxlint-disable-next-line import/no-mutable-exports -- set once at startup
-export let DISCOVER_FEED_URI = KRAO_DISCOVER_FEED
+export let DISCOVER_FEED_URI = KRAO_DISCOVER_FEED as AtUriString
 
 /**
  * DID of Krao's labeler (KRAO_LABELER), set by initKraoServices() at
@@ -179,7 +194,8 @@ export function applyKraoServiceDids({
 }: KraoServiceDids) {
   const feed = new AtUri(KRAO_DISCOVER_FEED)
   if (feedOwnerDid) {
-    DISCOVER_FEED_URI = `at://${feedOwnerDid}/${feed.collection}/${feed.rkey}`
+    DISCOVER_FEED_URI =
+      `at://${feedOwnerDid}/${feed.collection}/${feed.rkey}` as AtUriString
   }
   KRAO_LABELER_DID = KRAO_LABELER.startsWith('did:')
     ? KRAO_LABELER

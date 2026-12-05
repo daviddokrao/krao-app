@@ -65,6 +65,12 @@ export type Device = {
   activitySubscriptionsNudged?: boolean
   threadgateNudged?: boolean
   inviteFriendsFollowersPromoDismissed?: boolean
+  /**
+   * Whether the trending topics widget was installed the last time we checked,
+   * so `trendingWidget:installed` and `trendingWidget:uninstalled` are only
+   * logged when that changes.
+   */
+  trendingWidgetInstalled?: boolean
   pendingOTAUpdate?: {
     attemptedAt: number
     channel: string
@@ -152,4 +158,12 @@ export type Account = {
 
   /** Krao: progress of the new-user checklist, and whether it was closed */
   kraoChecklist?: StoredChecklist
+
+  /**
+   * Whether the share sheet last found any recent chats to show. Read when the
+   * sheet opens, so an account without chats doesn't get a grid of
+   * placeholders that then collapses. Unset until the sheet has loaded chats
+   * once.
+   */
+  shareSheetHasChats?: boolean
 }

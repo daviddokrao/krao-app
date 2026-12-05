@@ -3,6 +3,8 @@ import {useLingui} from '@lingui/react/macro'
 import {Trans} from '@lingui/react/macro'
 import {useNavigation} from '@react-navigation/native'
 
+import {BRAND_NAME} from '#/lib/brand'
+import {getHomeNavigationAction} from '#/lib/routes/navigation'
 import {type NavigationProp} from '#/lib/routes/types'
 import {shareUrl} from '#/lib/sharing'
 import {toShareUrl} from '#/lib/strings/url-helpers'
@@ -33,9 +35,10 @@ import {
   useReportDialogControl,
 } from '#/components/moderation/ReportDialog'
 import * as Prompt from '#/components/Prompt'
+import {ShareSheet} from '#/components/ShareDialog/ShareSheet'
 import * as Toast from '#/components/Toast'
 import {useAnalytics} from '#/analytics'
-import {IS_WEB} from '#/env'
+import {IS_NATIVE, IS_WEB} from '#/env'
 import {app} from '#/lexicons'
 
 export function MoreOptionsMenu({
@@ -52,6 +55,7 @@ export function MoreOptionsMenu({
   const deleteListPromptControl = useDialogControl()
   const reportDialogControl = useReportDialogControl()
   const optOutDialogControl = useDialogControl()
+  const shareSheetControl = useDialogControl()
   const navigation = useNavigation<NavigationProp>()
 
   const {mutateAsync: removeSavedFeed} = useRemoveFeedMutation()
@@ -92,10 +96,16 @@ export function MoreOptionsMenu({
       },
     })
 
+  const shareLink = toShareUrl(
+    `/profile/${list.creator.did}/lists/${new AtUri(list.uri).rkey}`,
+  )
+
   const onPressShare = () => {
-    const {rkey} = new AtUri(list.uri)
-    const url = toShareUrl(`/profile/${list.creator.did}/lists/${rkey}`)
-    void shareUrl(url)
+    if (IS_NATIVE) {
+      shareSheetControl.open()
+    } else {
+      void shareUrl(shareLink)
+    }
   }
 
   const onRemoveFromSavedFeeds = async () => {
@@ -122,7 +132,9 @@ export function MoreOptionsMenu({
     if (navigation.canGoBack()) {
       navigation.goBack()
     } else {
-      navigation.navigate('Home')
+      navigation.dispatch(
+        getHomeNavigationAction(navigation.getState(), 'navigate'),
+      )
     }
   }
 
@@ -361,11 +373,28 @@ export function MoreOptionsMenu({
       ) : null}
       <ReportDialog
         control={reportDialogControl}
+        showSuccessToast
         subject={{
           ...list,
           $type: 'app.bsky.graph.defs#listView',
         }}
       />
+      {IS_NATIVE && (
+        <ShareSheet
+          control={shareSheetControl}
+          subject={{
+            type: 'list',
+            uri: list.uri,
+            authorDid: list.creator.did,
+            url: shareLink,
+            title: l({
+              message: `“${list.name}” list by @${list.creator.handle} on ${BRAND_NAME}`,
+              comment:
+                'Prefilled subject line when sharing a list to email or Reddit',
+            }),
+          }}
+        />
+      )}
     </>
   )
 }

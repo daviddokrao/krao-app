@@ -22,7 +22,9 @@ For the assets Bluesky itself owns, we are not treating anyone's past use as bad
 | [`assets/kawaii.png`, `assets/kawaii_smol.png`](#4-community-and-contest-artwork--credited-but-not-ours-to-license) | [@sawaratsuki.bsky.social](https://bsky.app/profile/sawaratsuki.bsky.social) | No | Replace or remove |
 | [`assets/icons/brands/AppleLogo.svg`](#5-third-party-trademarks) | Apple Inc. | No | Rests on your own basis |
 | [`assets/icons/brands/AndroidLogo.svg`](#5-third-party-trademarks) | Google LLC | No | Rests on your own basis |
-| [`assets/icons/community/`](#5-third-party-trademarks) | Leaflet, Offprint, pckt, Standard.site, Germ Network | No | Rests on your own basis |
+| [`assets/icons/community/`](#5-third-party-trademarks) | Leaflet, Offprint, pckt, Standard.site, Germ Network, and the share sheet's apps (see Section 5) | No | Rests on your own basis |
+| [Share sheet logos in `src/components/ShareDialog/icons.tsx`](#5-third-party-trademarks) | Apple Inc., Snap Inc., Google LLC, Meta Platforms | No | Rests on your own basis |
+| [`assets/images/share_instagram.png`](#5-third-party-trademarks) | Meta Platforms | No | Rests on your own basis |
 | [`assets/fonts/inter/`](#6-third-party-assets-you-may-redistribute), Inter files in `bskyogcard/src/assets/fonts/` | The Inter Project Authors | Separate — OFL 1.1 | **Keep, with the notice** |
 | [Noto fonts downloaded by `bskyogcard/scripts/install-fonts.ts`](#6-third-party-assets-you-may-redistribute) | Adobe, Google LLC, and The Noto Project Authors | Separate — OFL 1.1 | **Keep, with the notice** |
 | [`assets/icons/flags/`](#6-third-party-assets-you-may-redistribute) | @catamphetamine | Separate — MIT | **Keep, with the license** |
@@ -39,7 +41,7 @@ Assets are scoped by directory wherever possible, so that adding a file to a car
 
 **`assets/illustrations/`**
 
-The landing-screen illustration, in light and dark variants (`assets/illustrations/illustration-mobile.png` and `assets/illustrations/illustration-mobile-dark.png`), used by `src/view/com/auth/SplashScreen.tsx`.
+The landing-screen illustration, in light and dark variants, used by `src/view/com/auth/NativeSplashScreen.tsx`. Each comes as a phone version extended with extra sky and ground (`assets/illustrations/illustration-mobile.webp` and `assets/illustrations/illustration-mobile-dark.webp`) and an unextended version for wider screens (`assets/illustrations/illustration-mobile-safe.webp` and `assets/illustrations/illustration-mobile-dark-safe.webp`).
 
 **Rights holder: Owen D. Pomery**, represented by Brilliant Artists Ltd. Bluesky Social PBC commissioned the work and holds a usage license. Copyright remains with the artist. Our license is limited to Bluesky's own products and channels, is exclusive to us, and does not permit us to sublicense the artwork or to distribute modified versions of it.
 
@@ -120,6 +122,19 @@ These marks belong to other companies. We include them to identify their service
 - `assets/icons/community/Pckt.svg` and `assets/icons/community/PcktFull.svg` — **pckt**
 - `assets/icons/community/StandardSite.svg` — **Standard.site**
 - `assets/icons/community/germ_logo.webp` — **Germ Network**
+
+The share sheet's app row uses these:
+
+- `assets/icons/community/Discord.svg` — **Discord**
+- `assets/icons/community/Facebook.svg`, `Messenger.svg`, `Threads.svg` and `WhatsApp.svg` — **Meta Platforms**
+- `assets/icons/community/Line.svg` — **LY Corporation**
+- `assets/icons/community/Reddit.svg` — **Reddit**
+- `assets/icons/community/Signal.svg` — **Signal Technology Foundation**
+- `assets/icons/community/Snapchat.svg` — **Snap Inc.**
+- `assets/icons/community/Telegram.svg` — **Telegram**
+- `assets/icons/community/X.svg` — **X Corp.**
+- `assets/images/share_instagram.png` — **Meta Platforms** (Instagram)
+- Inline vector path data in `src/components/ShareDialog/icons.tsx`: the Messages bubble (**Apple Inc.**), the Snapchat ghost (**Snap Inc.**), the Gmail logo (**Google LLC**) and the Instagram glyph (**Meta Platforms**)
 
 Apple's and Google's marks in particular carry their own brand guidelines governing size, spacing, and permitted contexts. If you ship a sign-in button or a store badge, follow their guidelines.
 

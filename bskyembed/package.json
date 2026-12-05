@@ -3,17 +3,17 @@
   "version": "0.0.0",
   "type": "module",
   "engines": {
-    "node": ">=24.19.0"
+    "node": ">=24.22.1"
   },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "11.28.5",
+      "version": "12.16.1",
       "onFail": "error"
     },
     "runtime": {
       "name": "node",
-      "version": "^24.19.0",
+      "version": "^24.22.1",
       "onFail": "download"
     }
   },
@@ -30,8 +30,9 @@
   "dependencies": {
     "@atproto/lex": "^0.3.13",
     "@atproto/syntax": "^0.7.6",
+    "@bsky.app/hls": "^0.2.2",
     "@bsky/sdk": "1.1.5",
-    "preact": "^10.29.8"
+    "preact": "^11.2.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

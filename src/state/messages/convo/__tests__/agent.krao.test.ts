@@ -11,6 +11,8 @@ jest.mock('#/features/safety/events', () => ({
 // The convo needs none of the session, which pulls in the whole UI
 jest.mock('#/state/session', () => ({}))
 jest.mock('#/components/Toast', () => ({show: jest.fn()}))
+// The profile shadow cache pulls in the Atmosphere screens and their UI
+jest.mock('#/state/cache/profile-shadow', () => ({}))
 jest.mock('react-native-reanimated', () => ({
   __esModule: true,
   default: {

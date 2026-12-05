@@ -1,3 +1,4 @@
+import {webUrl} from '#/lib/brand'
 import {composerReducer, createComposerState} from './composer'
 
 jest.mock('#/state/gallery', () => ({
@@ -56,5 +57,38 @@ describe('composerReducer', () => {
       expect(nextState.thread.posts[3].id).toBe(lastPostId)
       expect(nextState.mutableNeedsFocusActive).toBe(true)
     })
+  })
+})
+
+describe('createComposerState', () => {
+  const quoteUri = 'at://did:plc:alice/app.bsky.feed.post/3kquote'
+
+  it('quotes the post at initQuoteUri', () => {
+    const state = createComposerState({
+      initText: undefined,
+      initMention: undefined,
+      initImageUris: undefined,
+      initQuoteUri: quoteUri,
+      initInteractionSettings: undefined,
+    })
+
+    expect(state.thread.posts[0].embed.quote).toEqual({
+      type: 'link',
+      uri: webUrl('/profile/did:plc:alice/post/3kquote'),
+    })
+  })
+
+  it('prefers initQuoteUri over a post link in initText', () => {
+    const state = createComposerState({
+      initText: `look ${webUrl('/profile/bob.test/post/3kother')}`,
+      initMention: undefined,
+      initImageUris: undefined,
+      initQuoteUri: quoteUri,
+      initInteractionSettings: undefined,
+    })
+
+    expect(state.thread.posts[0].embed.quote?.uri).toBe(
+      webUrl('/profile/did:plc:alice/post/3kquote'),
+    )
   })
 })
