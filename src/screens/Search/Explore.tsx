@@ -64,6 +64,7 @@ import {SubtleHover} from '#/components/SubtleHover'
 import {Text} from '#/components/Typography'
 import {type Metrics, useAnalytics} from '#/analytics'
 import {ExploreScreenLiveEventFeedsBanner} from '#/features/liveEvents/components/ExploreScreenLiveEventFeedsBanner'
+import {ExploreTopics} from '#/features/tagCategories/components/ExploreTopics'
 import {type app} from '#/lexicons'
 import * as ModuleHeader from './components/ModuleHeader'
 import {
@@ -148,6 +149,10 @@ type ExploreScreenItems =
   | {
       type: 'trendingVideos'
       key: string
+    }
+  | {
+      type: 'krao-topics'
+      key: 'krao-topics'
     }
   | {
       type: 'profile'
@@ -730,6 +735,7 @@ export function Explore({
 
     if (useFullExperience) {
       i.push(trendingTopicsModule)
+      i.push({type: 'krao-topics', key: 'krao-topics'})
       i.push(...suggestedFeedsModule)
       i.push(...suggestedFollowsModule)
       i.push(...suggestedStarterPacksModule)
@@ -804,6 +810,9 @@ export function Explore({
         }
         case 'trendingVideos': {
           return <ExploreTrendingVideos />
+        }
+        case 'krao-topics': {
+          return <ExploreTopics />
         }
         case 'profile': {
           return (

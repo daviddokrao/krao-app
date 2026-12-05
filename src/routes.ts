@@ -88,6 +88,7 @@ export const router = new Router<AllNavigatableRoutes>({
   AdminHub: '/admin',
   AdminRoles: '/admin/roles',
   AdminAuditLog: '/admin/audit',
+  AdminTags: '/admin/tags',
   GateModeration: '/settings/gate-moderation',
   MiniAppsAdmin: '/settings/miniapps-admin',
   PhoneSettings: '/settings/phone',

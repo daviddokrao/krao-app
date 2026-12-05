@@ -10,6 +10,7 @@ import * as Admonition from '#/components/Admonition'
 import {type Props as IconProps} from '#/components/icons/common'
 import {Gift1_Stroke2_Corner0_Rounded as GiftIcon} from '#/components/icons/Gift1'
 import {Growth_Stroke2_Corner0_Rounded as GrowthIcon} from '#/components/icons/Growth'
+import {Hashtag_Stroke2_Corner0_Rounded as HashtagIcon} from '#/components/icons/Hashtag'
 import {ListMagnifyingGlass_Stroke2_Corner0_Rounded as AuditIcon} from '#/components/icons/List'
 import {
   PersonCheck_Stroke2_Corner0_Rounded as PersonCheckIcon,
@@ -30,6 +31,7 @@ const ICONS: Record<AdminSectionId, React.ComponentType<IconProps>> = {
   rewards: GiftIcon,
   kyc: PersonCheckIcon,
   safety: ShieldIcon,
+  tags: HashtagIcon,
   moderator: ShieldCheckIcon,
   analytics: GrowthIcon,
   roles: PersonGroupIcon,

@@ -222,6 +222,11 @@ msgstr "{0, plural, other {# yêu cầu tham gia mới}}"
 msgid "{0, plural, one {# person} other {# people}} reacted – {1}"
 msgstr "{0, plural, other {# người}} đã thả – {1}"
 
+#. placeholder {0}: tag.postCount
+#: src/features/tagCategories/components/ExploreTopics.tsx:109
+msgid "{0, plural, one {# post this week} other {# posts this week}}"
+msgstr "{0, plural, other {# bài tuần này}}"
+
 #. placeholder {0}: post.quoteCount ?? 0
 #: src/screens/Post/PostQuotes.tsx:37
 msgid "{0, plural, one {# quote} other {# quotes}}"
@@ -630,6 +635,11 @@ msgctxt "gallery-badge-image-position-numbers"
 msgid "{0}/{imageCount}"
 msgstr "{0}/{imageCount}"
 
+#. placeholder {0}: confidencePercent(view.confidence)
+#: src/features/tagCategories/AdminTagsScreen.tsx:267
+msgid "{0}% sure"
+msgstr "Độ chắc chắn {0}%"
+
 #. Displayed when the number of notifications exceeds the cap – for example, 99+
 #. Displayed when the number of notifications exceeds the cap – for example, 99+
 #. Displayed when the number of notifications exceeds the cap – for example, 99+
@@ -776,10 +786,10 @@ msgstr "{appName} yêu cầu địa chỉ một ví bạn đã liên kết. Ứn
 msgid "{badge, plural, one {# update} other {# updates}}"
 msgstr "{badge, plural, other {# cập nhật}}"
 
-#: src/features/admin/AdminHubScreen.tsx:59
+#: src/features/admin/AdminHubScreen.tsx:61
 #: src/features/admin/AdminLink.tsx:17
 #: src/features/admin/AdminLink.tsx:20
-#: src/Navigation.tsx:638
+#: src/Navigation.tsx:639
 msgid "{BRAND_NAME} admin"
 msgstr "Quản trị {BRAND_NAME}"
 
@@ -1523,6 +1533,11 @@ msgstr "@{displayedHandle}"
 msgid "@{handle} isn’t offering memberships at the moment."
 msgstr "@{handle} hiện chưa mở gói thành viên nào."
 
+#. placeholder {0}: view.tag
+#: src/features/tagCategories/AdminTagsScreen.tsx:339
+msgid "#{0} is now in “{name}”"
+msgstr "#{0} giờ thuộc “{name}”"
+
 #. Number of images beyond the first 3
 #. placeholder {0}: labels.length
 #. placeholder {0}: totalNumber - 3
@@ -1988,7 +2003,7 @@ msgstr "Ví là ứng dụng miễn phí, giữ token và ký thay bạn. {BRAND
 msgid "A wallet is a free app that holds your tokens and signs for you. {BRAND_NAME} never sees its keys. Install one such as MetaMask or Coinbase Wallet and link it from {BRAND_NAME} on the web; linking in the mobile app is coming soon."
 msgstr "Ví là ứng dụng miễn phí, giữ token và ký thay bạn. {BRAND_NAME} không bao giờ thấy khoá của ví. Hãy cài một ví như MetaMask hoặc Coinbase Wallet rồi liên kết từ {BRAND_NAME} trên web; liên kết trong ứng dụng di động sắp ra mắt."
 
-#: src/Navigation.tsx:736
+#: src/Navigation.tsx:742
 #: src/screens/Settings/AboutSettings.tsx:87
 #: src/screens/Settings/Settings.tsx:330
 #: src/screens/Settings/Settings.tsx:333
@@ -2041,11 +2056,11 @@ msgstr "Đã gửi yêu cầu truy cập! Chủ nhóm sẽ xem xét yêu cầu c
 msgid "Accessibility"
 msgstr "Trợ năng"
 
-#: src/Navigation.tsx:517
+#: src/Navigation.tsx:518
 msgid "Accessibility Settings"
 msgstr "Cài đặt trợ năng"
 
-#: src/Navigation.tsx:533
+#: src/Navigation.tsx:534
 #: src/screens/ModerationInbox/components/hooks/useSubjectPreviewProfile.ts:22
 #: src/screens/ModerationInbox/components/hooks/useSubjectPreviewProfile.ts:23
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/AccountSubjectPreview.tsx:74
@@ -2224,7 +2239,7 @@ msgstr "Thành viên đang hoạt động"
 msgid "Active today"
 msgstr "Hoạt động hôm nay"
 
-#: src/Navigation.tsx:233
+#: src/Navigation.tsx:234
 #: src/screens/Atmosphere/ActivityList/index.tsx:55
 #: src/screens/Atmosphere/index.tsx:53
 msgid "Activity"
@@ -2236,7 +2251,7 @@ msgstr "Hoạt động"
 msgid "Activity from others"
 msgstr "Hoạt động từ người khác"
 
-#: src/Navigation.tsx:586
+#: src/Navigation.tsx:587
 msgid "Activity notifications"
 msgstr "Thông báo hoạt động"
 
@@ -2575,6 +2590,7 @@ msgid "Adjust points"
 msgstr "Điều chỉnh điểm"
 
 #: src/features/admin/text.ts:19
+#: src/features/tagCategories/AdminTagsScreen.tsx:191
 #: src/screens/Messages/ConversationSettings/Member.tsx:94
 #: src/screens/Messages/ConversationSettings/MemberMenu.tsx:158
 msgid "Admin"
@@ -2643,6 +2659,10 @@ msgstr "Xác minh độ tuổi chỉ mất vài phút."
 msgid "Agree and continue"
 msgstr "Đồng ý và tiếp tục"
 
+#: src/features/tagCategories/AdminTagsScreen.tsx:191
+msgid "AI"
+msgstr "AI"
+
 #: src/components/dialogs/EmailDialog/screens/Update.tsx:221
 msgid "alice@example.com"
 msgstr "alice@example.com"
@@ -2652,6 +2672,7 @@ msgstr "alice@example.com"
 #: src/features/admin/AuditLogScreen.tsx:99
 #: src/features/referral/admin/components/KycTab.tsx:127
 #: src/features/referral/admin/components/KycTab.tsx:129
+#: src/features/tagCategories/AdminTagsScreen.tsx:88
 #: src/screens/Atmosphere/AppsTab.tsx:37
 #: src/screens/Onboarding/StepSuggestedAccounts/index.tsx:205
 msgid "All"
@@ -2986,11 +3007,11 @@ msgid "an unknown labeler"
 msgstr "dịch vụ nhãn không xác định"
 
 #: src/features/admin/text.ts:35
-#: src/features/admin/text.ts:60
+#: src/features/admin/text.ts:64
 #: src/features/analytics/AnalyticsLink.tsx:22
 #: src/features/analytics/AnalyticsLink.tsx:25
 #: src/features/analytics/AnalyticsScreen.tsx:53
-#: src/Navigation.tsx:631
+#: src/Navigation.tsx:632
 msgid "Analytics"
 msgstr "Phân tích"
 
@@ -3064,6 +3085,10 @@ msgstr "Một trong số đó, đã chọn"
 msgid "Any plan"
 msgstr "Mọi gói"
 
+#: src/features/tagCategories/AdminTagsScreen.tsx:105
+msgid "Any source"
+msgstr "Mọi nguồn"
+
 #: src/components/dialogs/PostInteractionSettingsDialog.tsx:459
 msgid "Anyone"
 msgstr "Bất kỳ ai"
@@ -3108,7 +3133,7 @@ msgstr "Bất kỳ ai có liên kết này sẽ không thể tham gia hoặc yê
 msgid "Anyone who has your seed phrase or private key can take all your funds. {BRAND_NAME} will never ask for them, and nobody else should. It was not sent: remove it from the text and try again."
 msgstr "Ai có seed phrase hoặc khóa riêng của bạn đều có thể lấy hết tiền của bạn. {BRAND_NAME} không bao giờ xin những thứ này, và không ai khác nên xin. Tin nhắn chưa được gửi: hãy xóa chúng khỏi nội dung rồi thử lại."
 
-#: src/Navigation.tsx:744
+#: src/Navigation.tsx:750
 #: src/screens/Settings/AppIconSettings/index.tsx:66
 #: src/screens/Settings/AppIconSettings/SettingsListItem.tsx:19
 #: src/screens/Settings/AppIconSettings/SettingsListItem.tsx:24
@@ -3146,7 +3171,7 @@ msgstr "Mật khẩu ứng dụng phải dài tối thiểu 4 ký tự"
 msgid "App passwords"
 msgstr "Mật khẩu ứng dụng"
 
-#: src/Navigation.tsx:485
+#: src/Navigation.tsx:486
 #: src/screens/Settings/AppPasswords.tsx:53
 msgid "App Passwords"
 msgstr "Mật khẩu ứng dụng"
@@ -3228,7 +3253,7 @@ msgstr "Kháng nghị nhãn này"
 msgid "Appeal under review"
 msgstr ""
 
-#: src/Navigation.tsx:525
+#: src/Navigation.tsx:526
 #: src/screens/Settings/AppearanceSettings.tsx:71
 #: src/screens/Settings/Settings.tsx:292
 #: src/screens/Settings/Settings.tsx:295
@@ -3490,7 +3515,7 @@ msgstr "Ít nhất 8 ký tự"
 msgid "AT Protocol FAQ"
 msgstr "Câu hỏi thường gặp về AT Protocol"
 
-#: src/Navigation.tsx:228
+#: src/Navigation.tsx:229
 #: src/screens/Atmosphere/index.tsx:81
 #: src/view/shell/desktop/LeftNav.tsx:776
 #: src/view/shell/Drawer.tsx:679
@@ -3502,8 +3527,8 @@ msgid "Audio"
 msgstr ""
 
 #: src/features/admin/AuditLogScreen.tsx:74
-#: src/features/admin/text.ts:64
-#: src/Navigation.tsx:648
+#: src/features/admin/text.ts:68
+#: src/Navigation.tsx:649
 msgid "Audit log"
 msgstr "Nhật ký quản trị"
 
@@ -3533,7 +3558,7 @@ msgstr "Tự động"
 msgid "Automation label"
 msgstr "Nhãn tự động hóa"
 
-#: src/Navigation.tsx:549
+#: src/Navigation.tsx:550
 #: src/screens/Settings/AutomationLabelSettings.tsx:104
 msgid "Automation Label"
 msgstr "Nhãn tự động hóa"
@@ -3748,7 +3773,7 @@ msgstr "Thử nghiệm"
 msgid "Beta Feature"
 msgstr "Tính năng thử nghiệm"
 
-#: src/Navigation.tsx:541
+#: src/Navigation.tsx:542
 #: src/screens/Settings/BetaFeaturesSettings.tsx:118
 #: src/screens/Settings/Settings.tsx:314
 #: src/screens/Settings/Settings.tsx:317
@@ -3873,7 +3898,7 @@ msgstr "Đã bị chặn"
 msgid "Blocked accounts"
 msgstr "Tài khoản đã bị chặn"
 
-#: src/Navigation.tsx:298
+#: src/Navigation.tsx:299
 #: src/view/screens/ModerationBlockedAccounts.tsx:94
 msgid "Blocked Accounts"
 msgstr "Tài khoản đã bị chặn"
@@ -3930,6 +3955,11 @@ msgstr "Vi phạm quy tắc của trang"
 #: src/components/dialogs/nuxs/GroupChatsAnnouncement.tsx:195
 msgid "Bring up to 50 friends together in one chat."
 msgstr "Tập hợp tối đa 50 người bạn trong một cuộc trò chuyện."
+
+#. placeholder {0}: tag.tag
+#: src/features/tagCategories/components/ExploreTopics.tsx:97
+msgid "Browse #{0}"
+msgstr "Xem #{0}"
 
 #: src/view/com/feeds/ProfileFeedgens.tsx:167
 #: src/view/com/feeds/ProfileFeedgens.tsx:168
@@ -4005,7 +4035,7 @@ msgstr ""
 #: src/features/community/CommunityScreen.tsx:555
 #: src/screens/Messages/JoinRequest.tsx:186
 #: src/screens/Search/components/StarterPackCard.tsx:114
-#: src/screens/Search/Explore.tsx:996
+#: src/screens/Search/Explore.tsx:1005
 msgid "By {0}"
 msgstr "Bởi {0}"
 
@@ -4307,6 +4337,10 @@ msgstr "Thay đổi biểu tượng ứng dụng sang \"{0}\""
 msgid "Change app language"
 msgstr "Đổi ngôn ngữ ứng dụng"
 
+#: src/features/tagCategories/AdminTagsScreen.tsx:277
+msgid "Change category"
+msgstr "Đổi danh mục"
+
 #: src/screens/Settings/components/ChangeHandleDialog.tsx:96
 #: src/screens/Settings/components/ChangeHandleDialog.tsx:100
 msgid "Change Handle"
@@ -4391,9 +4425,9 @@ msgstr "Biểu đồ"
 msgid "Chart period"
 msgstr "Khoảng thời gian của biểu đồ"
 
-#: src/features/admin/text.ts:92
+#: src/features/admin/text.ts:96
 #: src/lib/hooks/useNotificationHandler.ts:163
-#: src/Navigation.tsx:767
+#: src/Navigation.tsx:773
 #: src/view/shell/bottom-bar/BottomBar.tsx:246
 #: src/view/shell/desktop/LeftNav.tsx:763
 #: src/view/shell/Drawer.tsx:623
@@ -4453,7 +4487,7 @@ msgstr "Chủ sở hữu không thể rời khỏi nhóm chat."
 msgid "Chat recipient is not followed by the sender."
 msgstr "Người gửi không theo dõi người nhận cuộc trò chuyện."
 
-#: src/Navigation.tsx:787
+#: src/Navigation.tsx:793
 msgid "Chat request inbox"
 msgstr "Hộp thư yêu cầu trò chuyện"
 
@@ -4463,7 +4497,7 @@ msgid "Chat requests"
 msgstr "Yêu cầu trò chuyện"
 
 #: src/components/dms/ConvoMenu.tsx:88
-#: src/Navigation.tsx:782
+#: src/Navigation.tsx:788
 #: src/screens/Messages/ChatList.tsx:97
 #: src/screens/Messages/ChatList.tsx:101
 #: src/screens/Messages/ChatList.tsx:671
@@ -4659,6 +4693,10 @@ msgstr "Xóa tất cả dữ liệu lưu trữ"
 msgid "Clear all storage data (restart after this)"
 msgstr "Xóa tất cả dữ liệu lưu trữ (khởi động lại sau đó)"
 
+#: src/features/tagCategories/AdminTagsScreen.tsx:357
+msgid "Clear category"
+msgstr "Xóa danh mục"
+
 #: src/screens/Search/components/AdvancedSearchDialog/ClearableDateField.tsx:70
 msgid "Clear date"
 msgstr "Xóa ngày"
@@ -4676,6 +4714,16 @@ msgstr "Xoá bộ nhớ đệm hình ảnh"
 #: src/components/forms/SearchInput.tsx:93
 msgid "Clear search query"
 msgstr "Xóa truy vấn tìm kiếm"
+
+#. placeholder {0}: view.tag
+#: src/features/tagCategories/AdminTagsScreen.tsx:347
+msgid "Clear the category of #{0}"
+msgstr "Xóa danh mục của #{0}"
+
+#. placeholder {0}: view.tag
+#: src/features/tagCategories/AdminTagsScreen.tsx:353
+msgid "Cleared the category of #{0}"
+msgstr "Đã xóa danh mục của #{0}"
 
 #: src/view/com/feeds/MissingFeed.tsx:88
 msgid "Click for information"
@@ -4932,14 +4980,14 @@ msgstr ""
 
 #: src/features/community/CommunitiesScreen.tsx:57
 #: src/features/community/CommunitiesScreen.tsx:113
-#: src/Navigation.tsx:243
+#: src/Navigation.tsx:244
 #: src/view/shell/desktop/LeftNav.tsx:806
 #: src/view/shell/Drawer.tsx:738
 msgid "Communities"
 msgstr "Cộng đồng"
 
 #: src/features/community/CommunityScreen.tsx:78
-#: src/Navigation.tsx:253
+#: src/Navigation.tsx:254
 msgid "Community"
 msgstr "Cộng đồng"
 
@@ -4952,7 +5000,7 @@ msgid "Community created"
 msgstr "Đã tạo cộng đồng"
 
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:48
-#: src/Navigation.tsx:475
+#: src/Navigation.tsx:476
 #: src/view/screens/CommunityGuidelines.tsx:29
 msgid "Community Guidelines"
 msgstr "Quy tắc cộng đồng"
@@ -5108,7 +5156,7 @@ msgstr "Nội dung & phương tiện"
 msgid "Content and media"
 msgstr "Nội dung và phương tiện"
 
-#: src/Navigation.tsx:594
+#: src/Navigation.tsx:595
 msgid "Content and Media"
 msgstr "Nội dung và phương tiện"
 
@@ -5424,7 +5472,7 @@ msgstr "Sao chép địa chỉ ví {0}"
 
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:43
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:110
-#: src/Navigation.tsx:480
+#: src/Navigation.tsx:481
 #: src/view/screens/CopyrightPolicy.tsx:26
 msgid "Copyright Policy"
 msgstr "Chính sách bản quyền"
@@ -5441,11 +5489,15 @@ msgstr "Không thể chụp mã QR"
 msgid "Could not change the badge. Try again later."
 msgstr "Không thể đổi huy hiệu. Hãy thử lại sau."
 
+#: src/features/tagCategories/AdminTagsScreen.tsx:375
+msgid "Could not change the category. Try again."
+msgstr "Không đổi được danh mục. Hãy thử lại."
+
 #: src/features/referral/admin/components/CodesTab.tsx:236
 msgid "Could not change the code"
 msgstr "Không thể thay đổi mã"
 
-#: src/features/admin/text.ts:82
+#: src/features/admin/text.ts:86
 msgid "Could not change the role. Try again."
 msgstr "Không đổi được vai trò. Hãy thử lại."
 
@@ -5580,6 +5632,10 @@ msgstr "Không thể tải các luật thưởng."
 msgid "Could not load these figures."
 msgstr "Không tải được các số liệu này."
 
+#: src/features/tagCategories/components/ExploreTopics.tsx:71
+msgid "Could not load topics."
+msgstr "Không tải được chủ đề."
+
 #: src/features/community/composer/CommunityPickerDialog.tsx:71
 msgid "Could not load your communities."
 msgstr "Không tải được các cộng đồng của bạn."
@@ -5617,6 +5673,7 @@ msgid "Could not reach the gate service."
 msgstr "Không kết nối được dịch vụ gate."
 
 #: src/features/miniapp/MiniAppsAdminScreen.tsx:71
+#: src/features/tagCategories/AdminTagsScreen.tsx:138
 msgid "Could not reach the indexer."
 msgstr "Không kết nối được bộ lập chỉ mục."
 
@@ -5784,7 +5841,7 @@ msgstr "Tạo"
 #: src/features/community/CommunitiesScreen.tsx:222
 #: src/features/community/CommunitiesScreen.tsx:228
 #: src/features/community/CommunityEditScreen.tsx:68
-#: src/Navigation.tsx:248
+#: src/Navigation.tsx:249
 msgid "Create a community"
 msgstr "Tạo cộng đồng"
 
@@ -5807,7 +5864,7 @@ msgstr "Tạo mã QR cho Gói khởi đầu"
 
 #: src/components/StarterPack/ProfileStarterPacks.tsx:207
 #: src/components/StarterPack/ProfileStarterPacks.tsx:316
-#: src/Navigation.tsx:818
+#: src/Navigation.tsx:824
 #: src/view/screens/Profile.tsx:646
 #: src/view/screens/Profile.tsx:647
 msgid "Create a Starter Pack"
@@ -5935,7 +5992,7 @@ msgstr ""
 #: src/features/creator/CreatorDashboardScreen.tsx:57
 #: src/features/membership/MembershipSettingsScreen.tsx:254
 #: src/features/membership/MembershipSettingsScreen.tsx:257
-#: src/Navigation.tsx:728
+#: src/Navigation.tsx:734
 #: src/screens/Settings/Settings.tsx:230
 #: src/screens/Settings/Settings.tsx:233
 msgid "Creator dashboard"
@@ -6363,7 +6420,7 @@ msgstr "Khám phá"
 msgid "Discover apps, see what people are making, and keep up with people you follow."
 msgstr ""
 
-#: src/screens/Search/Explore.tsx:457
+#: src/screens/Search/Explore.tsx:462
 msgid "Discover feeds"
 msgstr "Khám phá bảng tin"
 
@@ -6693,7 +6750,7 @@ msgstr "Chỉnh sửa hình đại diện"
 
 #: src/features/community/CommunityEditScreen.tsx:93
 #: src/features/community/CommunityScreen.tsx:85
-#: src/Navigation.tsx:258
+#: src/Navigation.tsx:259
 msgid "Edit community"
 msgstr "Sửa cộng đồng"
 
@@ -6754,7 +6811,7 @@ msgstr "Sửa trạng thái trực tiếp"
 msgid "Edit moderation list"
 msgstr "Sửa danh sách kiểm duyệt"
 
-#: src/Navigation.tsx:490
+#: src/Navigation.tsx:491
 #: src/view/screens/Feeds.tsx:512
 msgid "Edit My Feeds"
 msgstr "Chỉnh sửa bảng tin của tôi"
@@ -6825,7 +6882,7 @@ msgstr "Sửa danh sách người dùng"
 msgid "Edit who can reply"
 msgstr "Chỉnh sửa ai có thể trả lời"
 
-#: src/Navigation.tsx:823
+#: src/Navigation.tsx:829
 msgid "Edit your Starter Pack"
 msgstr "Sửa Gói khởi đầu của bạn"
 
@@ -7272,7 +7329,7 @@ msgstr "Phương tiện phản cảm hoặc có khả năng phản cảm."
 msgid "Explicit sexual images."
 msgstr "Hình ảnh khiêu dâm."
 
-#: src/Navigation.tsx:1142
+#: src/Navigation.tsx:1148
 #: src/screens/Search/Shell.tsx:575
 #: src/view/shell/desktop/LeftNav.tsx:743
 #: src/view/shell/Drawer.tsx:571
@@ -7314,7 +7371,7 @@ msgstr "Phương tiện ngoại vi"
 msgid "External media may allow websites to collect information about you and your device. No information is sent or requested until you press the \"play\" button."
 msgstr "Phương tiện ngoại vi có thể cho phép trang web thu thập thông tin về bạn và thiết bị của bạn. Thông tin không được gởi đi hoặc yêu cầu cho đến khi bạn nhấn nút \"phát\"."
 
-#: src/Navigation.tsx:509
+#: src/Navigation.tsx:510
 #: src/screens/Settings/ExternalMediaPreferences.tsx:35
 msgid "External Media Preferences"
 msgstr "Tùy chỉnh phương tiện ngoại vi"
@@ -7449,16 +7506,16 @@ msgstr "Không thể rời nhóm chat"
 msgid "Failed to load conversations"
 msgstr "Tải cuộc trò chuyện không thành công"
 
-#: src/screens/Search/Explore.tsx:528
-#: src/screens/Search/Explore.tsx:573
-#: src/screens/Search/Explore.tsx:619
+#: src/screens/Search/Explore.tsx:533
+#: src/screens/Search/Explore.tsx:578
+#: src/screens/Search/Explore.tsx:624
 msgid "Failed to load feeds"
 msgstr "Không thể tải bảng tin"
 
-#: src/screens/Search/Explore.tsx:498
-#: src/screens/Search/Explore.tsx:542
-#: src/screens/Search/Explore.tsx:587
-#: src/screens/Search/Explore.tsx:633
+#: src/screens/Search/Explore.tsx:503
+#: src/screens/Search/Explore.tsx:547
+#: src/screens/Search/Explore.tsx:592
+#: src/screens/Search/Explore.tsx:638
 msgid "Failed to load feeds preferences"
 msgstr "Không tải được cài đặt bảng tin"
 
@@ -7484,14 +7541,14 @@ msgstr "Không thể tải tùy chọn."
 msgid "Failed to load profiles"
 msgstr "Không thể tải hồ sơ"
 
-#: src/screens/Search/Explore.tsx:491
-#: src/screens/Search/Explore.tsx:535
-#: src/screens/Search/Explore.tsx:580
-#: src/screens/Search/Explore.tsx:626
+#: src/screens/Search/Explore.tsx:496
+#: src/screens/Search/Explore.tsx:540
+#: src/screens/Search/Explore.tsx:585
+#: src/screens/Search/Explore.tsx:631
 msgid "Failed to load suggested feeds"
 msgstr "Không tải được gợi ý bảng tin"
 
-#: src/screens/Search/Explore.tsx:395
+#: src/screens/Search/Explore.tsx:400
 msgid "Failed to load suggested follows"
 msgstr "Không tải được gợi ý theo dõi"
 
@@ -7690,7 +7747,7 @@ msgstr ""
 msgid "Featured apps"
 msgstr ""
 
-#: src/Navigation.tsx:420
+#: src/Navigation.tsx:421
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/FeedSubjectPreview.tsx:51
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/FeedSubjectPreview.tsx:86
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:52
@@ -7761,7 +7818,7 @@ msgctxt "toast"
 msgid "Feedback sent to feed operator"
 msgstr "Đã gửi phản hồi đến người vận hành bảng tin"
 
-#: src/Navigation.tsx:803
+#: src/Navigation.tsx:809
 #: src/screens/Atmosphere/components/AppCard/appCategories.ts:13
 #: src/screens/SavedFeeds.tsx:116
 #: src/screens/SavedFeeds.tsx:314
@@ -7812,6 +7869,8 @@ msgstr "Đã lưu tệp, nhưng một số dữ liệu {BRAND_NAME} không thể
 
 #: src/features/admin/AuditLogScreen.tsx:126
 #: src/features/admin/AuditLogScreen.tsx:132
+#: src/features/tagCategories/AdminTagsScreen.tsx:124
+#: src/features/tagCategories/AdminTagsScreen.tsx:130
 msgid "Filter"
 msgstr "Lọc"
 
@@ -7894,8 +7953,8 @@ msgstr "Tìm tài khoản đề theo dõi"
 msgid "Find and invite friends"
 msgstr "Tìm và mời bạn bè"
 
-#: src/Navigation.tsx:573
-#: src/Navigation.tsx:845
+#: src/Navigation.tsx:574
+#: src/Navigation.tsx:851
 msgid "Find Contacts"
 msgstr "Tìm danh bạ"
 
@@ -8099,7 +8158,7 @@ msgid "Followers can join"
 msgstr "Người theo dõi có thể tham gia"
 
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:359
+#: src/Navigation.tsx:360
 msgid "Followers of @{0} that you know"
 msgstr "Người đang theo dõi @{0} mà bạn biết"
 
@@ -8151,7 +8210,7 @@ msgstr ""
 msgid "Following feed preferences"
 msgstr "Cài đặt bảng tin Đang theo dõi"
 
-#: src/Navigation.tsx:496
+#: src/Navigation.tsx:497
 #: src/screens/Settings/FollowingFeedPreferences.tsx:57
 msgid "Following Feed Preferences"
 msgstr "Cài đặt bảng tin Đang theo dõi"
@@ -8318,7 +8377,7 @@ msgstr ""
 msgid "Games"
 msgstr ""
 
-#: src/features/admin/text.ts:56
+#: src/features/admin/text.ts:60
 #: src/features/compliance/moderation/GateModerationScreen.tsx:59
 msgid "Gate moderation"
 msgstr "Kiểm duyệt nội dung gate"
@@ -8692,7 +8751,7 @@ msgctxt "toast"
 msgid "Group chat name updated"
 msgstr "Đã cập nhật tên nhóm chat"
 
-#: src/Navigation.tsx:772
+#: src/Navigation.tsx:778
 #: src/screens/Messages/ConversationSettings/index.tsx:111
 msgid "Group chat settings"
 msgstr "Cài đặt nhóm chat"
@@ -8798,13 +8857,19 @@ msgstr "Hoạt động có hại hoặc rủi ro cao"
 msgid "Harming or endangering minors"
 msgstr "Gây hại hoặc đe dọa trẻ vị thành niên"
 
-#: src/Navigation.tsx:751
+#: src/Navigation.tsx:757
 msgid "Hashtag"
 msgstr "Hashtag"
 
 #: src/components/RichTextTag.tsx:53
 msgid "Hashtag {tag}"
 msgstr "Hashtag {tag}"
+
+#: src/features/admin/text.ts:56
+#: src/features/tagCategories/AdminTagsScreen.tsx:68
+#: src/Navigation.tsx:654
+msgid "Hashtag categories"
+msgstr "Danh mục hashtag"
 
 #: src/components/moderation/ReportDialog/utils/useReportOptions.ts:109
 msgid "Hate speech"
@@ -9043,8 +9108,8 @@ msgstr "Chờ nhé! Chúng tôi đang dần dần cấp quyền truy cập video
 msgid "Holders only"
 msgstr "Chỉ người nắm giữ"
 
-#: src/Navigation.tsx:1137
-#: src/Navigation.tsx:1158
+#: src/Navigation.tsx:1143
+#: src/Navigation.tsx:1164
 #: src/view/shell/bottom-bar/BottomBar.tsx:200
 #: src/view/shell/desktop/LeftNav.tsx:731
 #: src/view/shell/Drawer.tsx:597
@@ -9420,7 +9485,7 @@ msgstr "Tên người dùng hoặc mật khẩu không hợp lệ"
 msgid "Increment counter"
 msgstr ""
 
-#: src/features/admin/text.ts:91
+#: src/features/admin/text.ts:95
 msgid "Indexer"
 msgstr "Indexer"
 
@@ -9542,7 +9607,7 @@ msgid "Invite code not accepted. Check that you input it correctly and try again
 msgstr "Không chấp nhận mã mời. Hãy kiểm tra bạn đã nhập đúng chưa và thử lại."
 
 #: src/features/referral/ReferralScreen.tsx:59
-#: src/Navigation.tsx:688
+#: src/Navigation.tsx:694
 #: src/screens/Profile/Header/ProfileHeaderLabeler.tsx:346
 #: src/screens/Profile/Header/ProfileHeaderStandard.tsx:384
 #: src/screens/Settings/Settings.tsx:206
@@ -9698,7 +9763,7 @@ msgstr "Tham gia"
 msgid "Join {0}"
 msgstr "Tham gia {0}"
 
-#: src/Navigation.tsx:617
+#: src/Navigation.tsx:618
 #: src/screens/StarterPack/StarterPackLandingScreen.tsx:203
 #: src/screens/StarterPack/StarterPackLandingScreen.tsx:208
 #: src/screens/StarterPack/StarterPackScreen.tsx:469
@@ -9852,7 +9917,7 @@ msgstr ""
 msgid "Language"
 msgstr "Ngôn ngữ"
 
-#: src/Navigation.tsx:324
+#: src/Navigation.tsx:325
 msgid "Language Settings"
 msgstr "Cài đặt ngôn ngữ"
 
@@ -10105,8 +10170,8 @@ msgstr "Thích bảng tin này"
 msgid "Like this labeler"
 msgstr "Thích dịch vụ gắn nhãn này"
 
-#: src/Navigation.tsx:425
-#: src/Navigation.tsx:430
+#: src/Navigation.tsx:426
+#: src/Navigation.tsx:431
 msgid "Liked by"
 msgstr "Thích bởi"
 
@@ -10277,7 +10342,7 @@ msgstr ""
 msgid "Links to these sites show as a green support button."
 msgstr ""
 
-#: src/Navigation.tsx:365
+#: src/Navigation.tsx:366
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/ListSubjectPreview.tsx:50
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/ListSubjectPreview.tsx:91
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:50
@@ -10381,7 +10446,7 @@ msgctxt "toast"
 msgid "List unmuted"
 msgstr "Đã đã bỏ ẩn toàn danh sách"
 
-#: src/Navigation.tsx:238
+#: src/Navigation.tsx:239
 #: src/view/screens/Lists.tsx:60
 #: src/view/screens/Profile.tsx:277
 #: src/view/screens/Profile.tsx:285
@@ -10465,12 +10530,12 @@ msgstr ""
 
 #: src/features/referral/admin/components/shared.tsx:66
 #: src/features/referral/admin/components/shared.tsx:74
-#: src/screens/Search/Explore.tsx:84
+#: src/screens/Search/Explore.tsx:85
 msgid "Load more"
 msgstr "Tải thêm"
 
-#: src/screens/Search/Explore.tsx:517
-#: src/screens/Search/Explore.tsx:608
+#: src/screens/Search/Explore.tsx:522
+#: src/screens/Search/Explore.tsx:613
 msgid "Load more suggested feeds"
 msgstr "Tải thêm gợi ý bảng tin"
 
@@ -10565,7 +10630,7 @@ msgstr "Đã khóa"
 
 #: src/features/referral/admin/RewardsAdminScreen.tsx:79
 #: src/features/referral/admin/RewardsAdminScreen.tsx:81
-#: src/Navigation.tsx:455
+#: src/Navigation.tsx:456
 msgid "Log"
 msgstr "Log"
 
@@ -10799,7 +10864,7 @@ msgstr "Thành viên đến {date} ({daysLeft, plural, other {còn # ngày}})"
 #: src/features/membership/MembershipSettingsScreen.tsx:249
 #: src/features/membership/MembersScreen.tsx:43
 #: src/features/membership/MembersScreen.tsx:67
-#: src/Navigation.tsx:712
+#: src/Navigation.tsx:718
 #: src/screens/Messages/ConversationSettings/MembersAndRequests.tsx:34
 msgid "Members"
 msgstr "Thành viên"
@@ -10848,7 +10913,7 @@ msgstr "Nội dung chỉ dành cho thành viên"
 #: src/features/membership/MembershipOfferScreen.tsx:75
 #: src/features/membership/MembershipSettingsScreen.tsx:89
 #: src/features/onchain/OnchainSection.tsx:553
-#: src/Navigation.tsx:704
+#: src/Navigation.tsx:710
 #: src/screens/Settings/Settings.tsx:214
 #: src/screens/Settings/Settings.tsx:217
 msgid "Membership"
@@ -10863,7 +10928,7 @@ msgid "Membership ended on {date}"
 msgstr "Thành viên đã hết hạn vào {date}"
 
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:351
+#: src/Navigation.tsx:352
 msgid "Membership of @{0}"
 msgstr "Gói thành viên của @{0}"
 
@@ -10963,7 +11028,7 @@ msgstr "Tin nhắn cần ký"
 
 #. Share target that opens the iPhone’s Messages app
 #: src/components/ShareDialog/SharePlatformIcon.tsx:184
-#: src/Navigation.tsx:1152
+#: src/Navigation.tsx:1158
 msgid "Messages"
 msgstr "Tin nhắn"
 
@@ -10985,7 +11050,7 @@ msgid "Mine"
 msgstr "Của tôi"
 
 #: src/features/miniapp/MiniAppScreen.tsx:316
-#: src/Navigation.tsx:674
+#: src/Navigation.tsx:680
 msgid "Mini App"
 msgstr "Mini App"
 
@@ -11023,7 +11088,7 @@ msgstr "Mini App: hãy bỏ tệp đính kèm khác"
 #: src/features/miniapp/MiniAppsAdminScreen.tsx:56
 #: src/features/miniapp/MiniAppsAdminScreen.tsx:76
 #: src/features/miniapp/MiniAppsScreen.tsx:48
-#: src/Navigation.tsx:669
+#: src/Navigation.tsx:675
 #: src/view/shell/desktop/LeftNav.tsx:816
 #: src/view/shell/Drawer.tsx:752
 msgid "Mini Apps"
@@ -11059,12 +11124,12 @@ msgstr "Thiếu phương tiện"
 msgid "Mixed content and sizes"
 msgstr ""
 
-#: src/Navigation.tsx:273
+#: src/Navigation.tsx:274
 msgid "Mod inbox settings"
 msgstr "Cài đặt hộp thư kiểm duyệt"
 
-#: src/features/admin/text.ts:93
-#: src/Navigation.tsx:263
+#: src/features/admin/text.ts:97
+#: src/Navigation.tsx:264
 #: src/screens/Moderation/index.tsx:104
 msgid "Moderation"
 msgstr "Kiểm duyệt"
@@ -11073,7 +11138,7 @@ msgstr "Kiểm duyệt"
 msgid "Moderation details"
 msgstr "Chi tiết kiểm duyệt"
 
-#: src/Navigation.tsx:268
+#: src/Navigation.tsx:269
 #: src/screens/Moderation/index.tsx:293
 #: src/screens/ModerationInbox/index.tsx:109
 msgid "Moderation inbox"
@@ -11114,7 +11179,7 @@ msgstr "Đã cập nhật danh sách kiểm duyệt"
 msgid "Moderation lists"
 msgstr "Danh sách kiểm duyệt"
 
-#: src/Navigation.tsx:288
+#: src/Navigation.tsx:289
 #: src/view/screens/ModerationModlists.tsx:60
 msgid "Moderation Lists"
 msgstr "Danh sách kiểm duyệt"
@@ -11128,7 +11193,7 @@ msgstr ""
 msgid "moderation settings"
 msgstr "Cài đặt kiểm duyệt"
 
-#: src/Navigation.tsx:440
+#: src/Navigation.tsx:441
 msgid "Moderation states"
 msgstr "Trạng thái kiểm duyệt"
 
@@ -11310,7 +11375,7 @@ msgstr "Đã tắt tiếng"
 msgid "Muted accounts"
 msgstr "Tài khoản bị ẩn"
 
-#: src/Navigation.tsx:293
+#: src/Navigation.tsx:294
 #: src/view/screens/ModerationMutedAccounts.tsx:107
 msgid "Muted Accounts"
 msgstr "Tài khoản bị ẩn"
@@ -11355,7 +11420,7 @@ msgid "My Feeds"
 msgstr "Bảng tin của tôi"
 
 #: src/features/membership/MyMembershipsScreen.tsx:49
-#: src/Navigation.tsx:720
+#: src/Navigation.tsx:726
 #: src/screens/Settings/Settings.tsx:222
 #: src/screens/Settings/Settings.tsx:225
 msgid "My memberships"
@@ -12022,7 +12087,7 @@ msgid "No results"
 msgstr "Không có kết quả"
 
 #. placeholder {0}: interestsDisplayNames[selectedInterest]
-#: src/screens/Search/Explore.tsx:823
+#: src/screens/Search/Explore.tsx:832
 msgid "No results for \"{0}\"."
 msgstr "Không có kết quả nào cho \"{0}\"."
 
@@ -12047,7 +12112,7 @@ msgstr "Không tìm thấy kết quả cho “<0>{query}</0>”."
 msgid "No results found for your query with advanced search filters applied."
 msgstr "Không tìm thấy kết quả cho truy vấn của bạn với bộ lọc tìm kiếm nâng cao đã áp dụng."
 
-#: src/screens/Search/Explore.tsx:827
+#: src/screens/Search/Explore.tsx:836
 msgid "No results."
 msgstr "Không có kểt quả nào."
 
@@ -12075,6 +12140,10 @@ msgstr "Chưa nhận tip hay gói thành viên nào."
 #: src/features/onchain/OnchainSection.tsx:527
 msgid "No tips or memberships sent yet."
 msgstr "Chưa gửi tip hay gói thành viên nào."
+
+#: src/features/tagCategories/components/ExploreTopics.tsx:75
+msgid "No topics here yet."
+msgstr "Chưa có chủ đề nào ở đây."
 
 #: src/lib/translation/index.tsx:318
 msgid "No translation received from your device."
@@ -12182,7 +12251,7 @@ msgstr "Không phải lời khuyên tài chính. Giá lấy từ các pool on-ch
 msgid "Not followed by anyone you’re following"
 msgstr "Không có ai bạn theo dõi theo dõi"
 
-#: src/Navigation.tsx:223
+#: src/Navigation.tsx:224
 #: src/view/screens/Profile.tsx:157
 msgid "Not Found"
 msgstr "Không tìm thấy"
@@ -12251,14 +12320,14 @@ msgstr "Không có gì ở đây."
 msgid "Nothing saved yet"
 msgstr "Chưa lưu gì"
 
-#: src/Navigation.tsx:283
+#: src/Navigation.tsx:284
 #: src/screens/ModerationInbox/Notice.tsx:131
 msgid "Notice"
 msgstr "Thông báo"
 
 #: src/components/dialogs/NotificationSettingsDialog.tsx:72
-#: src/Navigation.tsx:580
-#: src/Navigation.tsx:798
+#: src/Navigation.tsx:581
+#: src/Navigation.tsx:804
 #: src/screens/Notifications/index.tsx:662
 msgid "Notification settings"
 msgstr "Cài đặt thông báo"
@@ -12272,8 +12341,8 @@ msgstr ""
 msgid "Notification sounds"
 msgstr "Âm thanh thông báo"
 
-#: src/Navigation.tsx:793
-#: src/Navigation.tsx:1147
+#: src/Navigation.tsx:799
+#: src/Navigation.tsx:1153
 #: src/screens/Messages/Settings.tsx:255
 #: src/screens/Notifications/ActivityList.tsx:29
 #: src/screens/Notifications/index.tsx:656
@@ -12495,11 +12564,11 @@ msgstr "Chỉ {0} có thể trả lời"
 msgid "Only {0} of {1} {2, plural, one {image} other {images}} added; limit is {MAX_GALLERY_IMAGES}"
 msgstr "Chỉ thêm được {0}/{1} {2, plural, other {ảnh}}; giới hạn là {MAX_GALLERY_IMAGES}"
 
-#: src/features/admin/text.ts:80
+#: src/features/admin/text.ts:84
 msgid "Only {BRAND_NAME} admins can change roles."
 msgstr "Chỉ admin {BRAND_NAME} mới đổi được vai trò."
 
-#: src/features/admin/AdminHubScreen.tsx:72
+#: src/features/admin/AdminHubScreen.tsx:74
 #: src/features/admin/AuditLogScreen.tsx:83
 #: src/features/admin/RolesScreen.tsx:64
 #: src/features/analytics/AnalyticsScreen.tsx:62
@@ -13303,12 +13372,12 @@ msgid "People ask to join and an owner or moderator approves them."
 msgstr "Mọi người xin tham gia và chủ sở hữu hoặc người điều hành sẽ duyệt."
 
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:344
+#: src/Navigation.tsx:345
 msgid "People followed by @{0}"
 msgstr "Người\tđược @{0} theo dõi"
 
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:337
+#: src/Navigation.tsx:338
 msgid "People following @{0}"
 msgstr "Người đang theo dõi @{0}"
 
@@ -13400,7 +13469,7 @@ msgstr "Thú cưng"
 #: src/features/compliance/components/PhoneVerifyForm.tsx:137
 #: src/features/compliance/components/PhoneVerifyForm.tsx:142
 #: src/features/compliance/PhoneScreen.tsx:23
-#: src/Navigation.tsx:680
+#: src/Navigation.tsx:686
 #: src/screens/Settings/AccountSettings.tsx:174
 #: src/screens/Settings/AccountSettings.tsx:177
 msgid "Phone number"
@@ -13878,10 +13947,10 @@ msgstr ""
 #. placeholder {0}: author.handle
 #. placeholder {0}: route.params.name
 #: src/lib/hooks/useSetPostTitle.ts:15
-#: src/Navigation.tsx:378
-#: src/Navigation.tsx:400
-#: src/Navigation.tsx:407
-#: src/Navigation.tsx:414
+#: src/Navigation.tsx:379
+#: src/Navigation.tsx:401
+#: src/Navigation.tsx:408
+#: src/Navigation.tsx:415
 msgid "Post by @{0}"
 msgstr "Đăng bởi @{0}"
 
@@ -13929,7 +13998,7 @@ msgstr "Đã ẩn bài khỏi cộng đồng này"
 msgid "Post interaction settings"
 msgstr "Cài đặt tương tác bài đăng"
 
-#: src/Navigation.tsx:304
+#: src/Navigation.tsx:305
 #: src/screens/ModerationInteractionSettings/index.tsx:36
 msgid "Post Interaction Settings"
 msgstr "Cài đặt tương tác bài đăng"
@@ -14145,8 +14214,8 @@ msgstr "Quyền riêng tư"
 msgid "Privacy and security"
 msgstr "Quyền riêng tư và bảo mật"
 
-#: src/Navigation.tsx:557
-#: src/Navigation.tsx:565
+#: src/Navigation.tsx:558
+#: src/Navigation.tsx:566
 #: src/screens/Settings/ActivityPrivacySettings.tsx:41
 #: src/screens/Settings/PrivacyAndSecuritySettings.tsx:49
 msgid "Privacy and Security"
@@ -14159,7 +14228,7 @@ msgstr "Cài đặt quyền riêng tư và bảo mật"
 
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:38
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:105
-#: src/Navigation.tsx:465
+#: src/Navigation.tsx:466
 #: src/screens/Settings/AboutSettings.tsx:104
 #: src/screens/Settings/AboutSettings.tsx:107
 #: src/view/screens/PrivacyPolicy.tsx:26
@@ -14571,7 +14640,7 @@ msgstr "Kết nối lại"
 #: src/features/referral/admin/RewardsAdminScreen.tsx:39
 #: src/features/referral/ReferralScreen.tsx:195
 #: src/features/referral/ReferralScreen.tsx:198
-#: src/Navigation.tsx:623
+#: src/Navigation.tsx:624
 msgid "Referral admin"
 msgstr "Quản trị giới thiệu"
 
@@ -15437,7 +15506,7 @@ msgstr "Do Mini App tại <0>{0}</0> yêu cầu"
 msgid "Requests"
 msgstr "Yêu cầu"
 
-#: src/Navigation.tsx:777
+#: src/Navigation.tsx:783
 #: src/screens/Messages/JoinRequests.tsx:57
 #: src/screens/Messages/JoinRequests.tsx:429
 msgid "Requests to join"
@@ -15665,7 +15734,7 @@ msgstr "Duyệt xác minh danh tính"
 #: src/features/admin/text.ts:53
 #: src/features/miniapp/MiniAppsAdminLink.tsx:21
 #: src/features/miniapp/MiniAppsAdminLink.tsx:24
-#: src/Navigation.tsx:662
+#: src/Navigation.tsx:668
 msgid "Review Mini Apps"
 msgstr "Duyệt Mini App"
 
@@ -15714,7 +15783,7 @@ msgstr "Đã thu hồi {0}"
 
 #: src/features/admin/text.ts:23
 #: src/features/admin/text.ts:47
-#: src/features/admin/text.ts:90
+#: src/features/admin/text.ts:94
 msgid "Rewards"
 msgstr "Điểm thưởng"
 
@@ -15728,8 +15797,8 @@ msgid "Role removed"
 msgstr "Đã gỡ vai trò"
 
 #: src/features/admin/RolesScreen.tsx:55
-#: src/features/admin/text.ts:63
-#: src/Navigation.tsx:643
+#: src/features/admin/text.ts:67
+#: src/Navigation.tsx:644
 msgid "Roles"
 msgstr "Vai trò"
 
@@ -15902,7 +15971,7 @@ msgid "Saved Feeds"
 msgstr "Bảng tin đã lưu"
 
 #: src/components/dialogs/nuxs/BookmarksAnnouncement.tsx:145
-#: src/Navigation.tsx:837
+#: src/Navigation.tsx:843
 #: src/screens/Bookmarks.tsx:61
 msgid "Saved Posts"
 msgstr "Bài đã lưu"
@@ -15941,7 +16010,7 @@ msgstr "Quét"
 
 #: src/features/inviteFriends/InviteScannerScreen.tsx:106
 #: src/features/inviteFriends/InviteScannerScreen.web.tsx:24
-#: src/Navigation.tsx:445
+#: src/Navigation.tsx:446
 msgid "Scan QR code"
 msgstr "Quét mã QR"
 
@@ -15987,7 +16056,7 @@ msgstr "Tìm kiếm"
 
 #. placeholder {0}: profile.handle
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:371
+#: src/Navigation.tsx:372
 #: src/screens/Profile/ProfileSearch.tsx:37
 msgid "Search @{0}'s posts"
 msgstr "Tìm kiếm bài đăng của @{0}"
@@ -16035,11 +16104,11 @@ msgstr "Tìm kiếm {q}"
 msgid "Search for feeds that you want to suggest to others."
 msgstr "Tìm kiếm bảng tin bạn muốn đề xuất cho người khác."
 
-#: src/screens/Search/Explore.tsx:382
+#: src/screens/Search/Explore.tsx:387
 msgid "Search for more accounts"
 msgstr "Tìm thêm tài khoản"
 
-#: src/screens/Search/Explore.tsx:461
+#: src/screens/Search/Explore.tsx:466
 msgid "Search for more feeds"
 msgstr "Tìm thêm bảng tin"
 
@@ -16051,6 +16120,10 @@ msgstr "Tìm kiếm người dùng"
 #: src/features/gifPicker/components/GifPickerHeader.tsx:40
 msgid "Search GIFs"
 msgstr "Tìm GIF"
+
+#: src/features/tagCategories/AdminTagsScreen.tsx:119
+msgid "Search hashtags"
+msgstr "Tìm hashtag"
 
 #: src/screens/Hashtag.tsx:231
 #: src/screens/Search/SearchResults.tsx:397
@@ -16526,9 +16599,22 @@ msgstr "Đặt biểu tượng ứng dụng thành {0}"
 msgid "Set new password"
 msgstr "Đặt mất khẩu mới"
 
+#: src/features/admin/text.ts:57
+msgid "Set or clear the category of a hashtag"
+msgstr "Đặt hoặc xóa danh mục của hashtag"
+
 #: src/components/dialogs/PostInteractionSettingsDialog.tsx:483
 msgid "Set precisely which groups of people can reply to your post"
 msgstr "Đặt chính xác nhóm người nào có thể trả lời bài đăng của bạn"
+
+#. placeholder {0}: view.tag
+#: src/features/tagCategories/AdminTagsScreen.tsx:271
+msgid "Set the category of #{0}"
+msgstr "Đặt danh mục cho #{0}"
+
+#: src/features/tagCategories/AdminTagsScreen.tsx:173
+msgid "Set the category of a hashtag"
+msgstr "Đặt danh mục cho hashtag"
 
 #: src/screens/Onboarding/Layout.tsx:96
 msgid "Set up your account"
@@ -16554,7 +16640,7 @@ msgstr "Đặt nhà cung cấp dịch vụ lưu trữ thủ công"
 msgid "Sets email for password reset"
 msgstr "Đặt email để đặt lại mật khẩu"
 
-#: src/Navigation.tsx:319
+#: src/Navigation.tsx:320
 #: src/screens/Settings/Settings.tsx:117
 #: src/view/shell/desktop/LeftNav.tsx:842
 #: src/view/shell/Drawer.tsx:829
@@ -16654,7 +16740,7 @@ msgstr "Vẫn chia sẻ"
 
 #: src/components/PostControls/ShareMenu/ShareSheetItems.tsx:131
 #: src/features/postImage/PostImageScreen.tsx:325
-#: src/Navigation.tsx:385
+#: src/Navigation.tsx:386
 msgid "Share as image"
 msgstr ""
 
@@ -16795,7 +16881,7 @@ msgstr "Chia sẻ suy nghĩ của bạn…"
 msgid "Share your wallet"
 msgstr "Chia sẻ ví của bạn"
 
-#: src/Navigation.tsx:450
+#: src/Navigation.tsx:451
 msgid "Shared Preferences Tester"
 msgstr "Trình kiểm tra cài đặt đã chia sẻ"
 
@@ -17163,7 +17249,7 @@ msgstr "Yêu cầu đăng nhập"
 msgid "Sign-up period"
 msgstr "Khoảng đăng ký"
 
-#: src/features/admin/text.ts:61
+#: src/features/admin/text.ts:65
 msgid "Sign-ups, funnel, retention"
 msgstr "Đăng ký, phễu, giữ chân"
 
@@ -17507,8 +17593,8 @@ msgstr ""
 msgid "Start the conversation with Post here."
 msgstr "Bắt đầu cuộc trò chuyện bằng nút Đăng ở đây."
 
-#: src/Navigation.tsx:808
-#: src/Navigation.tsx:813
+#: src/Navigation.tsx:814
+#: src/Navigation.tsx:819
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/StarterPackSubjectPreview.tsx:64
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/StarterPackSubjectPreview.tsx:122
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:56
@@ -17560,7 +17646,7 @@ msgstr "Gói khởi đầu không hợp lệ"
 msgid "Starter pack unavailable"
 msgstr ""
 
-#: src/screens/Search/Explore.tsx:663
+#: src/screens/Search/Explore.tsx:668
 #: src/screens/Search/SearchResults.tsx:115
 #: src/view/screens/Profile.tsx:284
 msgid "Starter Packs"
@@ -17614,7 +17700,7 @@ msgstr "Được lưu dưới dạng một phần của mã bảo mật để đ
 msgid "Story"
 msgstr ""
 
-#: src/Navigation.tsx:435
+#: src/Navigation.tsx:436
 #: src/screens/Settings/Settings.tsx:533
 msgid "Storybook"
 msgstr "Storybook"
@@ -17749,7 +17835,7 @@ msgstr "Đã xác minh thành công"
 msgid "Suggested"
 msgstr "Được đề xuất"
 
-#: src/screens/Search/Explore.tsx:378
+#: src/screens/Search/Explore.tsx:383
 msgid "Suggested accounts"
 msgstr "Tài khoản gợi ý"
 
@@ -17779,7 +17865,7 @@ msgid "Sunset"
 msgstr "Hoàng hôn"
 
 #: src/features/onchain/OnchainSection.tsx:235
-#: src/Navigation.tsx:460
+#: src/Navigation.tsx:461
 #: src/view/screens/Support.tsx:25
 #: src/view/screens/Support.tsx:28
 msgid "Support"
@@ -18045,7 +18131,7 @@ msgstr "Điều khoản"
 #: src/components/dialogs/BirthDateSettings.tsx:182
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:33
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:100
-#: src/Navigation.tsx:470
+#: src/Navigation.tsx:471
 #: src/screens/Settings/AboutSettings.tsx:96
 #: src/screens/Settings/AboutSettings.tsx:99
 #: src/view/screens/TermsOfService.tsx:26
@@ -18304,6 +18390,10 @@ msgstr ""
 msgid "The gated text and media will be deleted. The post itself stays."
 msgstr "Văn bản và tệp giới hạn theo token sẽ bị xoá. Bài viết vẫn giữ nguyên."
 
+#: src/features/tagCategories/AdminTagsScreen.tsx:369
+msgid "The indexer doesn’t know this category. Reload and try again."
+msgstr "Máy chủ chỉ mục không biết danh mục này. Hãy tải lại rồi thử lại."
+
 #: src/components/ageAssurance/useAgeAssuranceCopy.ts:24
 msgid "The laws in your region require you to verify you're an adult to access certain features. Tap to learn more."
 msgstr "Luật tại khu vực của bạn yêu cầu xác minh bạn là người trưởng thành để truy cập một số tính năng. Nhấn để tìm hiểu thêm."
@@ -18402,7 +18492,7 @@ msgstr "Video đã chọn dùng định dạng không được hỗ trợ."
 msgid "The server appears to be experiencing issues. Please try again in a few moments."
 msgstr "Máy chủ có vẻ đang có vấn đề. Vui lòng thử lại sau ít phút."
 
-#: src/features/admin/text.ts:78
+#: src/features/admin/text.ts:82
 msgid "The service doesn’t know this role. Update the app and try again."
 msgstr "Dịch vụ không biết vai trò này. Hãy cập nhật ứng dụng rồi thử lại."
 
@@ -18514,7 +18604,7 @@ msgid "There was an issue fetching notifications. Tap here to try again."
 msgstr "Có vấn đề khi tải thông báo. Nhấn vào đây để thử lại."
 
 #: src/features/followingV2/home/PostFeed.tsx:1111
-#: src/screens/Search/Explore.tsx:1052
+#: src/screens/Search/Explore.tsx:1061
 #: src/view/com/posts/PostFeed.tsx:842
 msgid "There was an issue fetching posts. Tap here to try again."
 msgstr "Có vấn đề khi tải bài đăng. Nhấn vào đây để thử lại."
@@ -18887,6 +18977,10 @@ msgstr "Đây là ví thử nghiệm dùng chung: khoá của nó công khai nê
 msgid "This is just a one-time security check, since we haven't seen this account on this device before."
 msgstr "Đây chỉ là bước kiểm tra bảo mật một lần, vì chúng tôi chưa thấy tài khoản này trên thiết bị này trước đây."
 
+#: src/features/tagCategories/AdminTagsScreen.tsx:371
+msgid "This is not a valid hashtag."
+msgstr "Đây không phải hashtag hợp lệ."
+
 #: src/features/liveNow/components/EditLiveDialog.tsx:173
 #: src/features/liveNow/components/GoLiveDialog.tsx:165
 msgid "This is not a valid link"
@@ -19063,7 +19157,7 @@ msgstr "Chỉ những người dùng đã đăng nhập mới xem được hồ 
 msgid "This reply will be sorted into a hidden section at the bottom of your thread and will mute notifications for subsequent replies - both for yourself and others."
 msgstr "Trả lời này sẽ được sắp xếp vào mục ẩn ở cuối thảo luận của bạn và sẽ tắt thông báo cho các trả lời tiếp theo - cho cả bạn và người khác."
 
-#: src/features/admin/text.ts:74
+#: src/features/admin/text.ts:78
 msgid "This role comes from the services’ configuration and can’t be removed here."
 msgstr "Vai trò này đến từ cấu hình của dịch vụ, không gỡ được ở đây."
 
@@ -19237,7 +19331,7 @@ msgstr "Cài đặt thảo luận"
 msgid "Threaded"
 msgstr "Phân luồng"
 
-#: src/Navigation.tsx:503
+#: src/Navigation.tsx:504
 msgid "Threads Preferences"
 msgstr "Cài đặt thảo luận"
 
@@ -19398,7 +19492,7 @@ msgid "Toggles the sound"
 msgstr "Bật/tắt tiếng"
 
 #: src/features/token/components/TokenSearchRow.tsx:41
-#: src/Navigation.tsx:756
+#: src/Navigation.tsx:762
 msgid "Token"
 msgstr "Token"
 
@@ -19497,8 +19591,12 @@ msgstr "Phản hồi hàng đầu trước"
 msgid "Top supporters"
 msgstr "Người ủng hộ hàng đầu"
 
-#: src/Navigation.tsx:761
+#: src/Navigation.tsx:767
 msgid "Topic"
+msgstr "Chủ đề"
+
+#: src/features/tagCategories/components/ExploreTopics.tsx:55
+msgid "Topics"
 msgstr "Chủ đề"
 
 #: src/components/dms/MessageContextMenu.tsx:190
@@ -20405,7 +20503,7 @@ msgstr "Việc xác minh thường do đơn vị xác minh thực hiện. Chỉ 
 msgid "Verification settings"
 msgstr "Cài đặt xác minh"
 
-#: src/Navigation.tsx:312
+#: src/Navigation.tsx:313
 #: src/screens/Moderation/VerificationSettings.tsx:35
 msgid "Verification Settings"
 msgstr "Cài đặt xác minh"
@@ -20587,7 +20685,7 @@ msgstr "Video"
 msgid "Video failed to process"
 msgstr "Không thể xử lý video"
 
-#: src/Navigation.tsx:829
+#: src/Navigation.tsx:835
 msgid "Video Feed"
 msgstr "Bảng tin video"
 
@@ -20781,11 +20879,11 @@ msgstr "Xem toàn bộ thảo luận"
 #: src/features/compliance/moderation/GateModerationScreen.tsx:215
 #: src/features/referral/ReferralScreen.tsx:209
 #: src/features/referral/ReferralScreen.tsx:212
-#: src/Navigation.tsx:654
+#: src/Navigation.tsx:660
 msgid "View gated content"
 msgstr "Xem nội dung gate"
 
-#: src/features/admin/text.ts:57
+#: src/features/admin/text.ts:61
 msgid "View gated content for a report"
 msgstr "Xem nội dung gate để xử lý báo cáo"
 
@@ -21039,7 +21137,7 @@ msgid "Wallet unlinked"
 msgstr "Đã hủy liên kết ví"
 
 #: src/features/onchain/OnchainSection.tsx:347
-#: src/Navigation.tsx:610
+#: src/Navigation.tsx:611
 #: src/screens/Settings/Settings.tsx:198
 #: src/screens/Settings/Settings.tsx:201
 #: src/screens/Settings/WalletsSettings.tsx:75
@@ -21360,7 +21458,7 @@ msgstr "Tuần {week}, {size} lượt đăng ký. {summary}"
 #: src/features/leaderboard/LeaderboardScreen.tsx:57
 #: src/features/referral/components/PointsSection.tsx:71
 #: src/features/referral/components/PointsSection.tsx:74
-#: src/Navigation.tsx:696
+#: src/Navigation.tsx:702
 msgid "Weekly leaderboard"
 msgstr "Bảng xếp hạng tuần"
 
@@ -21389,7 +21487,7 @@ msgstr ""
 msgid "Welcome, friend!"
 msgstr "Chào mừng bạn!"
 
-#: src/features/admin/text.ts:64
+#: src/features/admin/text.ts:68
 msgid "What admins did, by service"
 msgstr "Việc quản trị viên đã làm, theo dịch vụ"
 
@@ -21449,7 +21547,7 @@ msgstr "Khi bạn nhấp vào dấu tích, bạn sẽ thấy tổ chức đã x�
 msgid "Which link do you want to report?"
 msgstr ""
 
-#: src/features/admin/text.ts:63
+#: src/features/admin/text.ts:67
 msgid "Who can do what in this area"
 msgstr "Ai được làm gì trong khu này"
 
@@ -21846,7 +21944,7 @@ msgstr "Bạn có thể cập nhật lại sau trong phần cài đặt."
 msgid "You can’t join this community right now."
 msgstr "Hiện bạn chưa tham gia được cộng đồng này."
 
-#: src/features/admin/text.ts:76
+#: src/features/admin/text.ts:80
 msgid "You can’t remove your own Admin role. Ask another admin."
 msgstr "Bạn không thể tự gỡ vai trò Admin của mình. Hãy nhờ một admin khác."
 
@@ -21868,6 +21966,11 @@ msgstr "Bạn không thể tự duyệt tài khoản của mình."
 #: src/lib/strings/errors.ts:66
 msgid "You cannot update your birthdate while using an app password. Please sign in with your main password to update your birthdate."
 msgstr "Bạn không thể cập nhật ngày sinh khi dùng mật khẩu ứng dụng. Vui lòng đăng nhập bằng mật khẩu chính để cập nhật ngày sinh."
+
+#: src/features/tagCategories/AdminTagsScreen.tsx:77
+#: src/features/tagCategories/AdminTagsScreen.tsx:373
+msgid "You do not have permission to manage hashtag categories."
+msgstr "Bạn không có quyền quản lý danh mục hashtag."
 
 #: src/features/miniapp/MiniAppsAdminScreen.tsx:67
 msgid "You do not have permission to review Mini Apps."
@@ -22479,6 +22582,10 @@ msgstr "Chat của bạn đã bị vô hiệu hóa"
 msgid "Your choice will be remembered for future links. You can change it at any time in settings."
 msgstr "Lựa chọn của bạn sẽ được ghi nhớ cho các liên kết tới. Bạn có thể thay đổi bất cứ lúc nào trong cài đặt."
 
+#: src/features/tagCategories/AdminTagsScreen.tsx:315
+msgid "Your choice wins over the AI’s and the AI never changes it. Clearing it lets the AI classify the hashtag again. The action is logged with your account."
+msgstr "Lựa chọn của bạn được ưu tiên hơn AI và AI sẽ không đổi lại. Xóa danh mục sẽ để AI phân loại lại hashtag. Thao tác được ghi lại cùng tài khoản của bạn."
+
 #: src/components/contacts/screens/ViewMatches.tsx:463
 msgid "Your contact {name}"
 msgstr "Liên hệ {name} của bạn"
@@ -22576,7 +22683,7 @@ msgstr "Nhà cung cấp dịch vụ lưu trữ của bạn được tự động
 msgid "Your identity could not be verified, so points that depend on it were cancelled. Contact {BRAND_NAME} support if you think this is a mistake."
 msgstr "Không thể xác minh danh tính của bạn, nên các điểm phụ thuộc vào việc này đã bị huỷ. Hãy liên hệ hỗ trợ {BRAND_NAME} nếu bạn cho rằng có nhầm lẫn."
 
-#: src/Navigation.tsx:602
+#: src/Navigation.tsx:603
 #: src/screens/Search/modules/ExploreInterestsCard.tsx:62
 #: src/screens/Settings/ContentAndMediaSettings.tsx:94
 #: src/screens/Settings/ContentAndMediaSettings.tsx:97
@@ -22722,7 +22829,7 @@ msgstr "Mã giới thiệu của bạn"
 msgid "Your reply was sent"
 msgstr "Trả lời của bạn đã được gửi"
 
-#: src/Navigation.tsx:278
+#: src/Navigation.tsx:279
 #: src/screens/ModerationInbox/Report.tsx:114
 msgid "Your report"
 msgstr "Báo cáo của bạn"
@@ -22745,7 +22852,7 @@ msgctxt "moderation-inbox-setting"
 msgid "Your reports notifications"
 msgstr "Thông báo báo cáo của bạn"
 
-#: src/features/admin/AdminHubScreen.tsx:79
+#: src/features/admin/AdminHubScreen.tsx:81
 msgid "Your roles: {roleNames}"
 msgstr "Vai trò của bạn: {roleNames}"
 
