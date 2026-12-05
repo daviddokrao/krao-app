@@ -134,6 +134,42 @@ export function getFeatureDescription(feature: Features, i18n: I18n) {
           }),
         ),
       }
+    case Features.PostViewCountsEnable:
+      return {
+        key: feature,
+        name: i18n._(
+          msg({
+            message: 'Post view counts',
+            comment: 'Name for a feature flag',
+          }),
+        ),
+        description: i18n._(
+          msg({
+            message: 'See how often your posts were seen.',
+            comment: 'Description of a feature flag (Post view counts)',
+          }),
+        ),
+      }
+    case Features.WebListVirtualizationEnable:
+      // Only the web List is affected; native lists are already virtualized
+      if (!env.IS_WEB) return null
+      return {
+        key: feature,
+        name: i18n._(
+          msg({
+            message: 'Feed rendering improvements',
+            comment: 'Name for a feature flag',
+          }),
+        ),
+        description: i18n._(
+          msg({
+            message:
+              'Feeds and lists keep only nearby posts in the page, so performance stays steady however far you scroll.',
+            comment:
+              'Description of a feature flag (Feed rendering improvements)',
+          }),
+        ),
+      }
     default:
       return null
   }
@@ -193,6 +229,19 @@ export function getTargetedFeatures(i18n: I18n) {
   }
 
   return targetedFeatures
+}
+
+/**
+ * Whether `feature` is on for the current user because they opted in to beta
+ * features, i.e. the rule GrowthBook matched for them targets the beta user
+ * attribute, as the features listed on the Beta features screen do.
+ */
+export function isOnForBetaUser(feature: Features): boolean {
+  const result = features.evalFeature(feature)
+  if (!result.on || !result.ruleId) return false
+  const rules = features.getFeatures()[feature]?.rules
+  const rule = rules?.find(({id}) => id === result.ruleId)
+  return conditionTargetsAttribute(rule?.condition, BETA_USER_ATTRIBUTE)
 }
 
 /**

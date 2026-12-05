@@ -2,6 +2,7 @@ import {useEffect} from 'react'
 import {useNavigation} from '@react-navigation/native'
 import {type NativeStackScreenProps} from '@react-navigation/native-stack'
 
+import {getHomeNavigationAction} from '#/lib/routes/navigation'
 import {
   type CommonNavigatorParams,
   type NavigationProp,
@@ -34,7 +35,9 @@ export function JoinScreen({route}: Props) {
      */
     if (handledCode === code) {
       // Opened again (the same link twice): leave instead of spinning here
-      navigation.navigate('Home')
+      navigation.dispatch(
+        getHomeNavigationAction(navigation.getState(), 'navigate'),
+      )
       return
     }
     handledCode = code
@@ -44,7 +47,9 @@ export function JoinScreen({route}: Props) {
     }
     setPendingReferralCode(code)
     requestSwitchToAccount({requestedAccount: 'new'})
-    navigation.navigate('Home')
+    navigation.dispatch(
+      getHomeNavigationAction(navigation.getState(), 'navigate'),
+    )
   }, [code, hasSession, navigation, requestSwitchToAccount])
 
   return (

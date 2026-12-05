@@ -3,8 +3,6 @@ import {Dimensions} from 'react-native'
 import {GIF_MEDIA_URL} from '#/lib/constants'
 import {IS_WEB, KRAO_WEB_URL} from '#/env'
 
-const {height: SCREEN_HEIGHT} = Dimensions.get('window')
-
 /*
  * The YouTube player page (public/iframe/youtube.html) is served by Krao's web
  * app: the app's own origin on web, KRAO_WEB_URL on native.
@@ -606,7 +604,7 @@ export function getPlayerAspect({
     case 'vimeo_video':
       return {aspectRatio: 16 / 9}
     case 'youtube_short':
-      if (SCREEN_HEIGHT < 600) {
+      if (Dimensions.get('window').height < 600) {
         return {aspectRatio: (9 / 16) * 1.75}
       } else {
         return {aspectRatio: (9 / 16) * 1.5}

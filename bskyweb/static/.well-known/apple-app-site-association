@@ -11,5 +11,8 @@
   },
   "appclips": {
     "apps": ["B3LX46C5HS.io.krao.app.AppClip"]
+  },
+  "webcredentials": {
+    "apps": ["B3LX46C5HS.io.krao.app"]
   }
 }

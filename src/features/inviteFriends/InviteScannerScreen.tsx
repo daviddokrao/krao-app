@@ -12,7 +12,10 @@ import {useNavigation} from '@react-navigation/native'
 
 import {BRAND_NAME} from '#/lib/brand'
 import {expandProfilePath} from '#/lib/routes/shortProfile'
-import {type NavigationProp} from '#/lib/routes/types'
+import {
+  type CommonNavigatorParams,
+  type NavigationProp,
+} from '#/lib/routes/types'
 import {isBskyAppUrl} from '#/lib/strings/url-helpers'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
@@ -30,7 +33,8 @@ export function InviteScannerScreen() {
   const t = useTheme()
   const ax = useAnalytics()
   const insets = useSafeAreaInsets()
-  const navigation = useNavigation<NavigationProp>()
+  const navigation =
+    useNavigation<NavigationProp<CommonNavigatorParams, 'InviteScanner'>>()
   const [permission, requestPermission] = useCameraPermissions()
   const [showError, setShowError] = useState(false)
   const [scannerEnabled, setScannerEnabled] = useState(true)

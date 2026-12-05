@@ -1,3 +1,4 @@
+import {BRAND} from '#/lib/brand'
 import {LINK_META_PROXY} from '#/lib/constants'
 import {getGiphyMetaUri} from '#/lib/strings/embed-player'
 import {parseStarterPackUri} from '#/lib/strings/starter-pack'
@@ -45,6 +46,8 @@ type CardybLinkMetaResponse = {
 export async function getLinkMeta(
   url: string,
   timeout = 15e3,
+  /** Called only when starting a metadata request for an external HTTP(S) URL. */
+  onFetchStart?: () => void,
 ): Promise<LinkMeta> {
   if (isBskyAppUrl(url) && !parseStarterPackUri(url)) {
     return {
@@ -83,10 +86,17 @@ export async function getLinkMeta(
     return meta
   }
 
+  const isExternalUrl =
+    (urlp.protocol === 'https:' || urlp.protocol === 'http:') &&
+    urlp.hostname !== BRAND.domain &&
+    !urlp.hostname.endsWith(`.${BRAND.domain}`)
   const controller = new AbortController()
   const to = setTimeout(() => controller.abort(), timeout || 5e3)
 
   try {
+    if (isExternalUrl) {
+      onFetchStart?.()
+    }
     const response = await fetch(
       `${LINK_META_PROXY('')}${encodeURIComponent(url)}`,
       {signal: controller.signal},

@@ -20,7 +20,7 @@ import {
 } from '#/state/queries/profile'
 import {useRequireAuth, useSession} from '#/state/session'
 import {ProfileMenu} from '#/view/com/profile/ProfileMenu'
-import {atoms as a, platform} from '#/alf'
+import {atoms as a} from '#/alf'
 import {SubscribeProfileButton} from '#/components/activity-notifications/SubscribeProfileButton'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {DebugFieldDisplay} from '#/components/DebugFieldDisplay'
@@ -40,11 +40,12 @@ import {IS_IOS, IS_NATIVE} from '#/env'
 import {ProfileCreatorSection} from '#/features/creator/components/ProfileCreatorSection'
 import {InviteFriendsDialog} from '#/features/inviteFriends'
 import {useActorStatus} from '#/features/liveNow'
+import {ProfileHeaderLinks} from '#/features/profileLinks'
 import {ProfileTipButton} from '#/features/tips/components/ProfileTipButton'
 import {ChainBadges} from '#/features/wallet/components/ChainBadges'
 import {ProfileHeaderPrimaryName} from '#/features/wallet/components/PrimaryName'
 import {type app} from '#/lexicons'
-import {GermButton} from '../components/GermButton'
+import {GermButton, isGermButtonShown} from '../components/GermButton'
 import {ProfileHeaderDisplayName} from './DisplayName'
 import {EditProfileDialog} from './EditProfileDialog'
 import {ProfileHeaderHandle} from './Handle'
@@ -142,7 +143,7 @@ let ProfileHeaderStandard = ({
               profile={profile}
               moderation={moderation}
             />
-            <ProfileHeaderHandle profile={profile} />
+            <ProfileHeaderHandle profile={profile} moderation={moderation} />
             <ProfileHeaderPrimaryName did={profile.did} />
             <ChainBadges did={profile.did} />
           </View>
@@ -155,7 +156,7 @@ let ProfileHeaderStandard = ({
                     testID="profileHeaderDescription"
                     style={[a.text_md]}
                     numberOfLines={15}
-                    selectable={platform({android: false, default: true})}
+                    selectable
                     value={descriptionRT}
                     enableTags
                     authorHandle={profile.handle}
@@ -164,14 +165,25 @@ let ProfileHeaderStandard = ({
                 </View>
               ) : undefined}
 
-              {profile.associated?.germ && (
-                <GermButton germ={profile.associated.germ} profile={profile} />
-              )}
+              <ProfileHeaderLinks
+                profile={profile}
+                hidden={!!moderation.ui('profileView').blur}
+                germButton={
+                  isGermButtonShown(
+                    profile.associated?.germ,
+                    profile,
+                    currentAccount?.did,
+                  ) ? (
+                    <GermButton
+                      germ={profile.associated.germ}
+                      profile={profile}
+                    />
+                  ) : undefined
+                }
+              />
 
               {!isMe &&
                 !isBlockedUser &&
-                // Social proof is only useful when deciding whether to follow
-                !profile.viewer?.following &&
                 shouldShowKnownFollowers(profile.viewer?.knownFollowers) && (
                   <View style={[a.flex_row, a.align_center, a.gap_sm]}>
                     <KnownFollowers

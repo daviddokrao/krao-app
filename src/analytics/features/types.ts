@@ -16,13 +16,16 @@ export enum Features {
   GroupChatsDisable = 'group_chats:disable',
   ComposerLanguageDetectionEnable = 'composer:language_detection:enable',
   PostGalleryEmbedEnable = 'post_gallery_embed:enable',
+  PostAtmosphereEmbedEnable = 'post_atmosphere_embed:enable',
   PostFeedKnownLikersEnable = 'post_feed:known_likers:enable',
   PostThreadKnownLikersEnable = 'post_thread:known_likers:enable',
   FollowSortEnable = 'follow_sort:enable',
   FollowingV2Enable = 'following_v2:enable',
   OnboardingInterestsRequiredEnable = 'onboarding:interests:required:enable',
-  ModerationInboxEnable = 'moderation_inbox:enable',
-  AtmosphereExploreEnable = 'atmosphere_explore:enable',
+  AtmosphereScreenEnable = 'atmosphere_screen:enable',
+  PostViewCountsEnable = 'post_view_counts:enable',
+  PostImageEnable = 'post_image:enable',
+  WebListVirtualizationEnable = 'web_list:virtualization:enable',
 
   // values
   StarterPacksConfig = 'starter_packs:config',

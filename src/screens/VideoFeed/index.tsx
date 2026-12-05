@@ -40,15 +40,20 @@ import {
 } from '@react-navigation/native'
 import {type NativeStackScreenProps} from '@react-navigation/native-stack'
 
+import {getCurrentState, useOnAppStateChange} from '#/lib/appState'
 import {HITSLOP_20} from '#/lib/constants'
 import {useHaptics} from '#/lib/haptics'
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
 import {useOpenComposer} from '#/lib/hooks/useOpenComposer'
-import {hasPlaybackStarted} from '#/lib/media/video/analytics'
+import {
+  createPlaybackDurationTracker,
+  hasPlaybackStarted,
+} from '#/lib/media/video/analytics'
 import {
   createPlaybackTelemetry,
   type PlaybackTelemetry,
 } from '#/lib/media/video/playbackTelemetry'
+import {getHomeNavigationAction} from '#/lib/routes/navigation'
 import {
   type CommonNavigatorParams,
   type NavigationProp,
@@ -64,11 +69,6 @@ import {
   usePostShadow,
 } from '#/state/cache/post-shadow'
 import {useProfileShadow} from '#/state/cache/profile-shadow'
-import {
-  FeedFeedbackProvider,
-  useFeedFeedback,
-  useFeedFeedbackContext,
-} from '#/state/feed-feedback'
 import {useFeedInfo} from '#/state/queries/feed'
 import {usePostLikeMutationQueue} from '#/state/queries/post'
 import {
@@ -101,6 +101,13 @@ import {RichText} from '#/components/RichText'
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {IS_ANDROID} from '#/env'
+import {
+  FeedFeedbackProvider,
+  FeedItemProvider,
+  useFeedFeedback,
+  useFeedFeedbackContext,
+  useFeedItemFeedback,
+} from '#/features/feedFeedback'
 import {usePostFeedQuery as useFollowingV2PostFeedQuery} from '#/features/followingV2/home/queries/postFeed'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
@@ -149,7 +156,11 @@ export function VideoFeed({}: NativeStackScreenProps<
 
   return (
     <ThemeProvider theme="dark">
-      <Layout.Screen minimalShell noInsetTop style={{backgroundColor: 'black'}}>
+      <Layout.Screen
+        minimalShell
+        fullBleed
+        noInsetTop
+        style={{backgroundColor: 'black'}}>
         <KeepAwake />
         <View
           style={[
@@ -200,7 +211,11 @@ function Feed() {
   }, [params])
   const feedUri = params.type === 'feedgen' ? params.uri : undefined
   const {data: feedInfo} = useFeedInfo(feedUri)
-  const feedFeedback = useFeedFeedback(feedInfo ?? undefined, hasSession)
+  const feedFeedback = useFeedFeedback(
+    feedInfo ?? undefined,
+    hasSession,
+    'feed',
+  )
   const feedParams =
     params.type === 'feedgen' && params.sourceInterstitial !== 'none'
       ? {feedCacheKey: params.sourceInterstitial}
@@ -442,6 +457,7 @@ function Feed() {
     <FeedFeedbackProvider value={feedFeedback}>
       <GestureDetector gesture={scrollGesture}>
         <List
+          disableTabletLayout
           data={videos}
           renderItem={renderItem}
           keyExtractor={keyExtractor}
@@ -596,8 +612,6 @@ let VideoItem = ({
               active={active}
               scrollGesture={scrollGesture}
               moderation={moderation}
-              feedContext={feedContext}
-              reqId={reqId}
             />
           )}
         </>
@@ -607,7 +621,16 @@ let VideoItem = ({
 
   return (
     <ReportDialogMetadataContext.Provider key={post.uri}>
-      {content}
+      <FeedItemProvider
+        value={{
+          uri: post.uri,
+          authorDid: post.author.did,
+          feedContext,
+          reqId,
+          via: undefined,
+        }}>
+        {content}
+      </FeedItemProvider>
     </ReportDialogMetadataContext.Provider>
   )
 }
@@ -630,10 +653,44 @@ function VideoItemInner({
     ReportDialogMetadataContext.useReportDialogMetadataContext()
   const ax = useAnalytics()
   const playbackStartTrackedRef = useRef(false)
+  const [durationTracker] = useState(() => {
+    const tracker = createPlaybackDurationTracker({
+      enabled: embed.presentation !== 'gif',
+      onSegment: segment => {
+        ax.metric('video:playback:duration', {
+          ...segment,
+          postUri: post.uri,
+          postAuthorDid: post.author.did,
+          context: 'immersiveFeed',
+          presentation: embed.presentation === 'gif' ? 'gif' : 'video',
+        })
+      },
+    })
+    tracker.setForeground(getCurrentState() === 'active')
+    return tracker
+  })
 
-  usePlaybackTelemetry({player, active, playlist: embed.playlist})
+  useOnAppStateChange(state => {
+    durationTracker.setForeground(state === 'active')
+  })
+
+  useEffect(() => {
+    durationTracker.setActive(active)
+  }, [active, durationTracker])
+
+  useEffect(() => {
+    return () => durationTracker.flush('unmounted')
+  }, [durationTracker])
+
+  usePlaybackTelemetry({
+    player,
+    active,
+    playlist: embed.playlist,
+    presentation: embed.presentation === 'gif' ? 'gif' : 'video',
+  })
 
   useEventListener(player, 'timeUpdate', evt => {
+    durationTracker.observeProgress(evt.currentTime)
     if (IS_ANDROID && !isReady && evt.currentTime >= 0.05) {
       setIsReady(true)
     }
@@ -666,6 +723,14 @@ function VideoItemInner({
     }
   })
 
+  useEventListener(player, 'playingChange', evt => {
+    durationTracker.setPlaying(evt.isPlaying)
+  })
+
+  useEventListener(player, 'statusChange', evt => {
+    if (evt.status === 'error') durationTracker.flush('error')
+  })
+
   return (
     <VideoView
       accessible={false}
@@ -696,10 +761,12 @@ function usePlaybackTelemetry({
   player,
   active,
   playlist,
+  presentation,
 }: {
   player: VideoPlayer
   active: boolean
   playlist: string
+  presentation: 'video' | 'gif'
 }) {
   const ax = useAnalytics()
   const telemetryRef = useRef<PlaybackTelemetry | null>(null)
@@ -709,7 +776,7 @@ function usePlaybackTelemetry({
     if (telemetryRef.current == null) {
       telemetryRef.current = createPlaybackTelemetry({
         surface: 'immersiveFeed',
-        presentation: 'video',
+        presentation,
       })
     }
     const telemetry = telemetryRef.current
@@ -721,7 +788,7 @@ function usePlaybackTelemetry({
     return () => {
       telemetry.deactivated()
     }
-  }, [active, player])
+  }, [active, player, presentation])
 
   useEventListener(player, 'statusChange', evt => {
     if (evt.status === 'readyToPlay') {
@@ -736,7 +803,7 @@ function usePlaybackTelemetry({
       if (active) {
         ax.metric('video:playback:failed', {
           surface: 'immersiveFeed',
-          presentation: 'video',
+          presentation,
           errorClass: 'PlayerError',
           errorMessage: message.slice(0, 256),
           playlist,
@@ -850,8 +917,6 @@ function Overlay({
   active,
   scrollGesture,
   moderation,
-  feedContext,
-  reqId,
 }: {
   player?: VideoPlayer
   post: Shadow<app.bsky.feed.defs.PostView>
@@ -859,8 +924,6 @@ function Overlay({
   active: boolean
   scrollGesture: NativeGesture
   moderation: ModerationDecision
-  feedContext: string | undefined
-  reqId: string | undefined
 }) {
   const {t: l} = useLingui()
   const t = useTheme()
@@ -925,14 +988,7 @@ function Overlay({
       <Hider.Content>
         <View style={[a.absolute, a.inset_0, a.z_20]}>
           <View style={[a.flex_1]}>
-            {player && (
-              <PlayPauseTapArea
-                player={player}
-                post={post}
-                feedContext={feedContext}
-                reqId={reqId}
-              />
-            )}
+            {player && <PlayPauseTapArea player={player} post={post} />}
           </View>
 
           <LinearGradient
@@ -1021,7 +1077,6 @@ function Overlay({
                     richText={richText}
                     post={post}
                     record={record}
-                    feedContext={feedContext}
                     logContext="FeedItem"
                     forceGoogleTranslate={true}
                     onPressReply={() =>
@@ -1173,13 +1228,9 @@ function VideoItemPlaceholder({
 function PlayPauseTapArea({
   player,
   post,
-  feedContext,
-  reqId,
 }: {
   player: VideoPlayer
   post: Shadow<app.bsky.feed.defs.PostView>
-  feedContext: string | undefined
-  reqId: string | undefined
 }) {
   const {t: l} = useLingui()
   const doubleTapRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -1191,7 +1242,7 @@ function PlayPauseTapArea({
     undefined,
     'ImmersiveVideo',
   )
-  const {sendInteraction} = useFeedFeedbackContext()
+  const feedItem = useFeedItemFeedback()
   const {isPlaying} = useEvent(player, 'playingChange', {
     isPlaying: player.playing,
   })
@@ -1225,12 +1276,7 @@ function PlayPauseTapArea({
       doubleTapRef.current = null
       haptics.tap()
       void queueLike()
-      sendInteraction({
-        item: post.uri,
-        event: 'app.bsky.feed.defs#interactionLike',
-        feedContext,
-        reqId,
-      })
+      feedItem.send('app.bsky.feed.defs#interactionLike')
     } else {
       doubleTapRef.current = setTimeout(togglePlayPause, 200)
     }
@@ -1299,7 +1345,9 @@ function EndMessage() {
           if (navigation.canGoBack()) {
             navigation.goBack()
           } else {
-            navigation.navigate('Home')
+            navigation.dispatch(
+              getHomeNavigationAction(navigation.getState(), 'navigate'),
+            )
           }
         }}
         variant="solid"

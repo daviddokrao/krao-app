@@ -9,16 +9,31 @@ import {
 import {useSafeAreaInsets} from 'react-native-safe-area-context'
 import {plural} from '@lingui/core/macro'
 import {Plural, Trans, useLingui} from '@lingui/react/macro'
-import {StackActions, useNavigation} from '@react-navigation/native'
+import {
+  type NavigationState,
+  StackActions,
+  useNavigation,
+} from '@react-navigation/native'
 
-import {FEEDBACK_FORM_URL, HELP_DESK_URL, webLinks} from '#/lib/constants'
+import {
+  FEEDBACK_FORM_URL,
+  HELP_DESK_URL,
+  UNREAD_NOTIFICATION_CAP,
+  webLinks,
+} from '#/lib/constants'
 import {type PressableScale} from '#/lib/custom-animations/PressableScale'
 import {useNavigationTabState} from '#/lib/hooks/useNavigationTabState'
 import {getTabState, TabState} from '#/lib/routes/helpers'
+import {
+  getCommonNavigationAction,
+  getTabNavigationAction,
+  getTabResetAction,
+} from '#/lib/routes/navigation'
 import {type SharedNavTab, TAB_TO_NAV_ITEM} from '#/lib/routes/tab-to-nav-item'
-import {type NavigationProp} from '#/lib/routes/types'
+import {type RootNavigationProp} from '#/lib/routes/types'
 import {sanitizeHandle} from '#/lib/strings/handles'
 import {emitSoftReset} from '#/state/events'
+import {useModerationInboxUnreadCountQuery} from '#/state/queries/moderation-inbox'
 import {useUnreadNotifications} from '#/state/queries/notifications/unread'
 import {useProfileQuery} from '#/state/queries/profile'
 import {type SessionAccount, useSession} from '#/state/session'
@@ -76,6 +91,18 @@ import {InviteFriendsDialog} from '#/features/inviteFriends'
 import {useActorStatus} from '#/features/liveNow'
 
 const iconWidth = 26
+type SecondarySidebarTab =
+  'Atmosphere' | 'Feeds' | 'Lists' | 'Bookmarks' | 'Settings'
+const SECONDARY_TAB_ROUTES: Record<
+  SecondarySidebarTab,
+  'AtmosphereTab' | 'FeedsTab' | 'ListsTab' | 'BookmarksTab' | 'SettingsTab'
+> = {
+  Atmosphere: 'AtmosphereTab',
+  Feeds: 'FeedsTab',
+  Lists: 'ListsTab',
+  Bookmarks: 'BookmarksTab',
+  Settings: 'SettingsTab',
+}
 
 let DrawerProfileCard = ({
   account,
@@ -188,7 +215,7 @@ let DrawerContent = ({}: React.PropsWithoutRef<{}>): React.ReactNode => {
   const t = useTheme()
   const insets = useSafeAreaInsets()
   const setDrawerOpen = useSetDrawerOpen()
-  const navigation = useNavigation<NavigationProp>()
+  const navigation = useNavigation<RootNavigationProp>()
   const ax = useAnalytics()
   const {
     isAtHome,
@@ -202,8 +229,8 @@ let DrawerContent = ({}: React.PropsWithoutRef<{}>): React.ReactNode => {
   } = useNavigationTabState()
   const {hasSession, currentAccount} = useSession()
   const inviteFriendsControl = useDialogControl()
-  const isAtmosphereExploreEnabled = ax.features.enabled(
-    ax.features.AtmosphereExploreEnable,
+  const isAtmosphereEnabled = ax.features.enabled(
+    ax.features.AtmosphereScreenEnable,
   )
 
   // events
@@ -215,16 +242,10 @@ let DrawerContent = ({}: React.PropsWithoutRef<{}>): React.ReactNode => {
         item: TAB_TO_NAV_ITEM[tab],
         surface,
       })
-      const state = navigation.getState()
+      const state: NavigationState = navigation.getState()
       setDrawerOpen(false)
       if (IS_WEB) {
-        // hack because we have flat navigator for web and MyProfile does not exist on the web navigator -ansh
-        if (tab === 'MyProfile') {
-          navigation.navigate('Profile', {name: currentAccount!.handle})
-        } else {
-          // @ts-expect-error struggles with string unions, apparently
-          navigation.navigate(tab)
-        }
+        navigation.dispatch(getTabNavigationAction(tab, currentAccount?.handle))
       } else {
         const tabState = getTabState(state, tab)
         if (tabState === TabState.InsideAtRoot) {
@@ -241,13 +262,10 @@ let DrawerContent = ({}: React.PropsWithoutRef<{}>): React.ReactNode => {
             })
           } else {
             // fallback: reset navigation
-            navigation.reset({
-              index: 0,
-              routes: [{name: `${tab}Tab`}],
-            })
+            navigation.dispatch(getTabResetAction(tab))
           }
         } else {
-          navigation.navigate(`${tab}Tab`)
+          navigation.dispatch(getTabNavigationAction(tab))
         }
       }
     },
@@ -276,49 +294,90 @@ let DrawerContent = ({}: React.PropsWithoutRef<{}>): React.ReactNode => {
     onPressTab('MyProfile', 'drawerHeader')
   }, [onPressTab])
 
+  const navigateToSecondaryTab = useCallback(
+    (tab: SecondarySidebarTab) => {
+      const state: NavigationState = navigation.getState()
+      const tabState = getTabState(state, tab)
+      const routeName = SECONDARY_TAB_ROUTES[tab]
+      if (tabState === TabState.InsideAtRoot) {
+        emitSoftReset()
+      } else if (tabState === TabState.Inside) {
+        const target = state.routes.find(route => route.name === routeName)
+          ?.state?.key
+        if (target) {
+          navigation.dispatch({
+            ...StackActions.popToTop(),
+            target,
+          })
+        } else {
+          navigation.dispatch(getTabResetAction(tab))
+        }
+      } else {
+        navigation.dispatch(getTabNavigationAction(tab))
+      }
+      setDrawerOpen(false)
+    },
+    [navigation, setDrawerOpen],
+  )
+
   const onPressMyFeeds = useCallback(() => {
     ax.metric('nav:click', {item: 'feeds', surface: 'drawer'})
-    navigation.navigate('Feeds')
-    setDrawerOpen(false)
-  }, [navigation, setDrawerOpen, ax])
+    if (IS_WEB) navigation.dispatch(getTabNavigationAction('Feeds'))
+    else navigateToSecondaryTab('Feeds')
+    if (IS_WEB) setDrawerOpen(false)
+  }, [navigation, navigateToSecondaryTab, setDrawerOpen, ax])
 
   const onPressAtmosphere = useCallback(() => {
     ax.metric('nav:click', {item: 'atmosphere', surface: 'drawer'})
-    navigation.navigate('Atmosphere')
-    setDrawerOpen(false)
-  }, [navigation, setDrawerOpen, ax])
+    if (IS_WEB) navigation.dispatch(getTabNavigationAction('Atmosphere'))
+    else navigateToSecondaryTab('Atmosphere')
+    if (IS_WEB) setDrawerOpen(false)
+  }, [navigation, navigateToSecondaryTab, setDrawerOpen, ax])
 
   const onPressLists = useCallback(() => {
     ax.metric('nav:click', {item: 'lists', surface: 'drawer'})
-    navigation.navigate('Lists')
-    setDrawerOpen(false)
-  }, [navigation, setDrawerOpen, ax])
+    if (IS_WEB) navigation.dispatch(getTabNavigationAction('Lists'))
+    else navigateToSecondaryTab('Lists')
+    if (IS_WEB) setDrawerOpen(false)
+  }, [navigation, navigateToSecondaryTab, setDrawerOpen, ax])
 
   // Krao: communities
   const onPressCommunities = useCallback(() => {
     ax.metric('nav:click', {item: 'communities', surface: 'drawer'})
-    navigation.navigate('Communities')
+    navigation.dispatch(
+      getCommonNavigationAction(
+        {name: 'Communities', params: undefined},
+        navigation.getState(),
+      ),
+    )
     setDrawerOpen(false)
   }, [navigation, setDrawerOpen, ax])
 
   // Krao: Mini Apps
   const onPressMiniApps = useCallback(() => {
     ax.metric('nav:click', {item: 'miniapps', surface: 'drawer'})
-    navigation.navigate('MiniApps')
+    navigation.dispatch(
+      getCommonNavigationAction(
+        {name: 'MiniApps', params: undefined},
+        navigation.getState(),
+      ),
+    )
     setDrawerOpen(false)
   }, [navigation, setDrawerOpen, ax])
 
   const onPressBookmarks = useCallback(() => {
     ax.metric('nav:click', {item: 'saved', surface: 'drawer'})
-    navigation.navigate('Bookmarks')
-    setDrawerOpen(false)
-  }, [navigation, setDrawerOpen, ax])
+    if (IS_WEB) navigation.dispatch(getTabNavigationAction('Bookmarks'))
+    else navigateToSecondaryTab('Bookmarks')
+    if (IS_WEB) setDrawerOpen(false)
+  }, [navigation, navigateToSecondaryTab, setDrawerOpen, ax])
 
   const onPressSettings = useCallback(() => {
     ax.metric('nav:click', {item: 'settings', surface: 'drawer'})
-    navigation.navigate('Settings')
-    setDrawerOpen(false)
-  }, [navigation, setDrawerOpen, ax])
+    if (IS_WEB) navigation.dispatch(getTabNavigationAction('Settings'))
+    else navigateToSecondaryTab('Settings')
+    if (IS_WEB) setDrawerOpen(false)
+  }, [navigation, navigateToSecondaryTab, setDrawerOpen, ax])
 
   const onPressFeedback = useCallback(() => {
     void Linking.openURL(
@@ -385,7 +444,7 @@ let DrawerContent = ({}: React.PropsWithoutRef<{}>): React.ReactNode => {
               isActive={isAtNotifications}
               onPress={onPressNotifications}
             />
-            {isAtmosphereExploreEnabled && (
+            {isAtmosphereEnabled && (
               <AtmosphereMenuItem
                 isActive={isAtAtmosphere}
                 onPress={onPressAtmosphere}
@@ -517,27 +576,6 @@ let SearchMenuItem = ({
 }
 SearchMenuItem = memo(SearchMenuItem)
 
-function AtmosphereMenuItem({
-  isActive,
-  onPress,
-}: {
-  isActive: boolean
-  onPress: () => void
-}) {
-  const {t: l} = useLingui()
-  const t = useTheme()
-
-  return (
-    <MenuItem
-      icon={<EarthIcon style={[t.atoms.text]} width={iconWidth} />}
-      label={l`Atmosphere`}
-      beta
-      bold={isActive}
-      onPress={onPress}
-    />
-  )
-}
-
 let HomeMenuItem = ({
   isActive,
   onPress,
@@ -625,6 +663,26 @@ let NotificationsMenuItem = ({
   )
 }
 NotificationsMenuItem = memo(NotificationsMenuItem)
+
+function AtmosphereMenuItem({
+  isActive,
+  onPress,
+}: {
+  isActive: boolean
+  onPress: () => void
+}) {
+  const {t: l} = useLingui()
+  const t = useTheme()
+  return (
+    <MenuItem
+      icon={<EarthIcon width={iconWidth} style={[t.atoms.text]} />}
+      label={l`Atmosphere`}
+      beta
+      bold={isActive}
+      onPress={onPress}
+    />
+  )
+}
 
 let FeedsMenuItem = ({
   isActive,
@@ -750,27 +808,59 @@ let ProfileMenuItem = ({
 ProfileMenuItem = memo(ProfileMenuItem)
 
 let SettingsMenuItem = ({onPress}: {onPress: () => void}): React.ReactNode => {
-  const {t: l} = useLingui()
+  const {i18n, t: l} = useLingui()
   const t = useTheme()
+  const unreadCountQuery = useModerationInboxUnreadCountQuery()
+  const unreadCount = unreadCountQuery.data?.unreadCounts.total ?? 0
+  const count =
+    unreadCount > 0
+      ? unreadCount >= UNREAD_NOTIFICATION_CAP
+        ? l({
+            message: `${i18n.number(UNREAD_NOTIFICATION_CAP - 1)}+`,
+            comment:
+              'Displayed when the number of notifications exceeds the cap – for example, 99+',
+          })
+        : i18n.number(unreadCount)
+      : undefined
+
   return (
     <MenuItem
       icon={<SettingsIcon style={[t.atoms.text]} width={iconWidth} />}
       label={l`Settings`}
+      count={count}
+      accessibilityHint={
+        unreadCount > 0
+          ? plural(unreadCount, {
+              one: '# unread update',
+              other: '# unread updates',
+            })
+          : ''
+      }
       onPress={onPress}
     />
   )
 }
 SettingsMenuItem = memo(SettingsMenuItem)
 
-function MenuItem({icon, label, count, bold, beta, onPress}: MenuItemProps) {
+function MenuItem({
+  beta,
+  icon,
+  label,
+  count,
+  bold,
+  onPress,
+  accessibilityHint,
+}: MenuItemProps) {
   const t = useTheme()
   const {t: l} = useLingui()
+  const accessibilityLabel = beta ? l`${label}, Beta` : label
   return (
     <Button
       testID={`menuItemButton-${label}`}
       onPress={onPress}
       accessibilityRole="tab"
-      label={beta ? l`${label}, Beta` : label}>
+      accessibilityHint={accessibilityHint}
+      label={accessibilityLabel}>
       {({hovered, pressed}) => (
         <View
           style={[

@@ -1,4 +1,119 @@
 {
+  "bskylink/src/cache/safelinkClient.ts": {
+    "typescript/no-unsafe-call": {
+      "count": 32
+    },
+    "typescript/no-unsafe-member-access": {
+      "count": 38
+    }
+  },
+  "bskylink/src/context.ts": {
+    "typescript/require-await": {
+      "count": 1
+    }
+  },
+  "bskylink/src/db/awsIamAuth.ts": {
+    "typescript/no-unsafe-call": {
+      "count": 3
+    },
+    "typescript/no-unsafe-member-access": {
+      "count": 1
+    }
+  },
+  "bskylink/src/db/index.ts": {
+    "simple-import-sort/imports": {
+      "count": 1
+    },
+    "typescript/no-unsafe-call": {
+      "count": 20
+    },
+    "typescript/no-unsafe-member-access": {
+      "count": 30
+    },
+    "typescript/require-await": {
+      "count": 2
+    }
+  },
+  "bskylink/src/dbAwsIamAuth.test.ts": {
+    "typescript/no-unsafe-call": {
+      "count": 3
+    },
+    "typescript/no-unsafe-member-access": {
+      "count": 12
+    }
+  },
+  "bskylink/src/html/linkWarningContents.ts": {
+    "typescript/no-unsafe-call": {
+      "count": 22
+    },
+    "typescript/no-unsafe-member-access": {
+      "count": 6
+    }
+  },
+  "bskylink/src/html/linkWarningLayout.ts": {
+    "typescript/no-unsafe-call": {
+      "count": 6
+    }
+  },
+  "bskylink/src/html/styles.ts": {
+    "typescript/no-unsafe-call": {
+      "count": 1
+    }
+  },
+  "bskylink/src/i18n.ts": {
+    "typescript/no-unsafe-call": {
+      "count": 1
+    },
+    "typescript/no-unsafe-member-access": {
+      "count": 1
+    }
+  },
+  "bskylink/src/preview.ts": {
+    "typescript/no-unsafe-call": {
+      "count": 3
+    },
+    "typescript/no-unsafe-member-access": {
+      "count": 3
+    }
+  },
+  "bskylink/src/redirectCache.test.ts": {
+    "typescript/no-unsafe-call": {
+      "count": 3
+    },
+    "typescript/no-unsafe-member-access": {
+      "count": 3
+    }
+  },
+  "bskylink/src/routes/preview.ts": {
+    "typescript/no-unsafe-call": {
+      "count": 4
+    },
+    "typescript/no-unsafe-member-access": {
+      "count": 5
+    }
+  },
+  "bskylink/src/routes/redirect.ts": {
+    "typescript/no-misused-promises": {
+      "count": 1
+    },
+    "typescript/no-unsafe-call": {
+      "count": 12
+    },
+    "typescript/no-unsafe-member-access": {
+      "count": 18
+    }
+  },
+  "bskylink/src/routes/safelinkCheck.ts": {
+    "typescript/no-misused-promises": {
+      "count": 1
+    },
+    "typescript/no-unsafe-call": {
+      "count": 6
+    },
+    "typescript/no-unsafe-member-access": {
+      "count": 7
+    }
+  },
   "bskylink/src/routes/siteAssociation.ts": {
     "typescript/no-unsafe-call": {
       "count": 2
@@ -7,7 +122,51 @@
       "count": 2
     }
   },
+  "bskylink/src/safelinkCheck.test.ts": {
+    "typescript/no-unsafe-call": {
+      "count": 6
+    },
+    "typescript/no-unsafe-member-access": {
+      "count": 6
+    }
+  },
+  "bskylink/src/safelinkClosedConnection.test.ts": {
+    "typescript/no-unsafe-call": {
+      "count": 1
+    },
+    "typescript/no-unsafe-member-access": {
+      "count": 1
+    }
+  },
+  "bskylink/src/safelinkSession.test.ts": {
+    "typescript/no-unsafe-call": {
+      "count": 1
+    },
+    "typescript/no-unsafe-member-access": {
+      "count": 2
+    }
+  },
+  "jest/jestSetup.js": {
+    "typescript/no-unsafe-call": {
+      "count": 3
+    },
+    "typescript/no-unsafe-member-access": {
+      "count": 5
+    },
+    "typescript/require-await": {
+      "count": 1
+    }
+  },
   "metro.config.ts": {
+    "import/no-nodejs-modules": {
+      "count": 3
+    },
+    "simple-import-sort/imports": {
+      "count": 1
+    },
+    "typescript/no-unnecessary-type-assertion": {
+      "count": 1
+    },
     "typescript/no-unsafe-call": {
       "count": 1
     }
@@ -47,17 +206,6 @@
     },
     "typescript/no-unsafe-member-access": {
       "count": 2
-    }
-  },
-  "modules/expo-bluesky-swiss-army/src/SharedPrefs/index.native.ts": {
-    "typescript/no-explicit-any": {
-      "count": 1
-    },
-    "typescript/no-unsafe-call": {
-      "count": 9
-    },
-    "typescript/no-unsafe-member-access": {
-      "count": 9
     }
   },
   "modules/expo-bluesky-swiss-army/src/VisibilityView/index.native.tsx": {
@@ -111,6 +259,27 @@
       "count": 2
     }
   },
+  "plugins/withAndroidComposeVersion.js": {
+    "import/no-nodejs-modules": {
+      "count": 2
+    }
+  },
+  "plugins/withTrendingWidget.js": {
+    "import/no-nodejs-modules": {
+      "count": 2
+    }
+  },
+  "scripts/post-web-build.js": {
+    "import/no-nodejs-modules": {
+      "count": 3
+    },
+    "typescript/no-unsafe-call": {
+      "count": 2
+    },
+    "typescript/no-unsafe-member-access": {
+      "count": 3
+    }
+  },
   "src/Splash.android.tsx": {
     "typescript/no-floating-promises": {
       "count": 1
@@ -132,12 +301,6 @@
     }
   },
   "src/analytics/metrics/client.test.ts": {
-    "typescript/no-explicit-any": {
-      "count": 1
-    },
-    "typescript/no-unsafe-member-access": {
-      "count": 8
-    },
     "typescript/require-await": {
       "count": 5
     }
@@ -292,11 +455,6 @@
       "count": 1
     }
   },
-  "src/components/PostControls/ShareMenu/index.tsx": {
-    "typescript/no-floating-promises": {
-      "count": 1
-    }
-  },
   "src/components/ProfileHoverCard/index.web.tsx": {
     "typescript/no-explicit-any": {
       "count": 2
@@ -349,11 +507,6 @@
   },
   "src/components/StarterPack/Wizard/WizardEditListDialog.tsx": {
     "typescript/no-explicit-any": {
-      "count": 1
-    }
-  },
-  "src/components/WhoCanReply.tsx": {
-    "typescript/no-floating-promises": {
       "count": 1
     }
   },
@@ -494,23 +647,7 @@
   },
   "src/components/images/Gallery/index.tsx": {
     "typescript/no-explicit-any": {
-      "count": 5
-    },
-    "typescript/no-unsafe-call": {
       "count": 1
-    },
-    "typescript/no-unsafe-member-access": {
-      "count": 4
-    }
-  },
-  "src/components/images/Gallery/useKeyboardHandlers.ts": {
-    "typescript/no-explicit-any": {
-      "count": 6
-    }
-  },
-  "src/components/images/Gallery/usePointerHandlers.ts": {
-    "typescript/no-explicit-any": {
-      "count": 6
     }
   },
   "src/components/images/ImageLayoutGrid.tsx": {
@@ -526,6 +663,11 @@
   "src/components/verification/VerificationRemovePrompt.tsx": {
     "typescript/no-misused-promises": {
       "count": 1
+    }
+  },
+  "src/features/feedFeedback/index.tsx": {
+    "typescript/no-explicit-any": {
+      "count": 3
     }
   },
   "src/features/liveEvents/preferences.ts": {
@@ -669,9 +811,6 @@
   "src/lib/media/manip.ts": {
     "typescript/no-explicit-any": {
       "count": 1
-    },
-    "typescript/no-floating-promises": {
-      "count": 3
     }
   },
   "src/lib/media/manip.web.ts": {
@@ -685,11 +824,6 @@
   "src/lib/media/picker.web.tsx": {
     "typescript/require-await": {
       "count": 2
-    }
-  },
-  "src/lib/media/save-image.ios.ts": {
-    "typescript/no-explicit-any": {
-      "count": 1
     }
   },
   "src/lib/media/save-image.ts": {
@@ -725,11 +859,6 @@
     }
   },
   "src/lib/routes/router.ts": {
-    "typescript/no-explicit-any": {
-      "count": 1
-    }
-  },
-  "src/lib/routes/types.ts": {
     "typescript/no-explicit-any": {
       "count": 1
     }
@@ -935,11 +1064,6 @@
       "count": 1
     }
   },
-  "src/screens/Settings/components/ChangePasswordDialog.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 2
-    }
-  },
   "src/screens/Settings/components/CopyButton.tsx": {
     "typescript/no-floating-promises": {
       "count": 1
@@ -1011,11 +1135,6 @@
   "src/state/cache/types.ts": {
     "typescript/no-explicit-any": {
       "count": 1
-    }
-  },
-  "src/state/feed-feedback.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 3
     }
   },
   "src/state/gallery.ts": {
@@ -1159,20 +1278,9 @@
       "count": 2
     }
   },
-  "src/state/queries/notifications/feed.ts": {
-    "typescript/no-explicit-any": {
-      "count": 2
-    },
-    "typescript/no-floating-promises": {
-      "count": 1
-    },
-    "typescript/no-unsafe-member-access": {
-      "count": 2
-    }
-  },
   "src/state/queries/notifications/unread.tsx": {
     "typescript/no-floating-promises": {
-      "count": 4
+      "count": 2
     },
     "typescript/no-misused-promises": {
       "count": 1
@@ -1243,11 +1351,6 @@
   "src/state/shell/color-mode.tsx": {
     "typescript/no-floating-promises": {
       "count": 2
-    }
-  },
-  "src/state/shell/composer/index.tsx": {
-    "typescript/no-floating-promises": {
-      "count": 1
     }
   },
   "src/state/shell/onboarding.tsx": {
@@ -1504,11 +1607,6 @@
     },
     "typescript/no-unsafe-member-access": {
       "count": 1
-    }
-  },
-  "src/view/screens/Notifications.tsx": {
-    "typescript/no-floating-promises": {
-      "count": 3
     }
   },
   "src/view/screens/Storybook/ListContained.tsx": {
