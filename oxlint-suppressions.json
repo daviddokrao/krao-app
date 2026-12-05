@@ -21,9 +21,6 @@
     }
   },
   "bskylink/src/db/index.ts": {
-    "simple-import-sort/imports": {
-      "count": 1
-    },
     "typescript/no-unsafe-call": {
       "count": 20
     },
@@ -160,12 +157,6 @@
   "metro.config.ts": {
     "import/no-nodejs-modules": {
       "count": 3
-    },
-    "simple-import-sort/imports": {
-      "count": 1
-    },
-    "typescript/no-unnecessary-type-assertion": {
-      "count": 1
     },
     "typescript/no-unsafe-call": {
       "count": 1
