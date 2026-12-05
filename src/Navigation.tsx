@@ -191,6 +191,7 @@ import {PostImageScreen} from '#/features/postImage'
 import {RewardsAdminScreen} from '#/features/referral/admin/RewardsAdminScreen'
 import {JoinScreen} from '#/features/referral/JoinScreen'
 import {ReferralScreen} from '#/features/referral/ReferralScreen'
+import {AdminTagsScreen} from '#/features/tagCategories/AdminTagsScreen'
 import {TokenScreen} from '#/features/token/TokenScreen'
 import {router} from '#/routes'
 
@@ -646,6 +647,11 @@ function commonScreens(Stack: typeof Flat, unreadCountLabel?: string) {
         name="AdminAuditLog"
         getComponent={() => AuditLogScreen}
         options={{title: title(msg`Audit log`), requireAuth: true}}
+      />
+      <Stack.Screen
+        name="AdminTags"
+        getComponent={() => AdminTagsScreen}
+        options={{title: title(msg`Hashtag categories`), requireAuth: true}}
       />
       <Stack.Screen
         name="GateModeration"

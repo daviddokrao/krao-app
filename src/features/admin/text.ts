@@ -52,6 +52,10 @@ export function useSectionText(): Record<
       name: l`Safety`,
       description: l`Review Mini Apps`,
     },
+    tags: {
+      name: l`Hashtag categories`,
+      description: l`Set or clear the category of a hashtag`,
+    },
     moderator: {
       name: l`Gate moderation`,
       description: l`View gated content for a report`,

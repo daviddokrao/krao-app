@@ -48,7 +48,14 @@ export type AuditEntry = {
 }
 
 export type AdminSectionId =
-  'rewards' | 'kyc' | 'safety' | 'moderator' | 'analytics' | 'roles' | 'audit'
+  | 'rewards'
+  | 'kyc'
+  | 'safety'
+  | 'tags'
+  | 'moderator'
+  | 'analytics'
+  | 'roles'
+  | 'audit'
 
 export type AdminSection = {
   id: AdminSectionId
@@ -67,6 +74,7 @@ export const ADMIN_SECTIONS: AdminSection[] = [
   {id: 'rewards', to: '/settings/referral/admin', roles: ['rewards']},
   {id: 'kyc', to: '/settings/referral/admin', roles: ['kyc']},
   {id: 'safety', to: '/settings/miniapps-admin', roles: ['safety']},
+  {id: 'tags', to: '/admin/tags', roles: ['safety']},
   {id: 'moderator', to: '/settings/gate-moderation', roles: ['moderator']},
   {
     id: 'analytics',

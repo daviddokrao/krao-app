@@ -34,7 +34,7 @@ describe('sectionsForRoles', () => {
     expect(ids([])).toEqual([])
   })
   it('opens only what the role is for', () => {
-    expect(ids(['safety'])).toEqual(['safety'])
+    expect(ids(['safety'])).toEqual(['safety', 'tags'])
     expect(ids(['moderator'])).toEqual(['moderator'])
     expect(ids(['kyc'])).toEqual(['kyc'])
     expect(ids(['analytics'])).toEqual(['analytics'])
@@ -44,6 +44,7 @@ describe('sectionsForRoles', () => {
       'rewards',
       'kyc',
       'safety',
+      'tags',
       'moderator',
       'analytics',
       'roles',
@@ -64,6 +65,7 @@ describe('sectionsForRoles', () => {
     expect(cards.map(c => c.id)).toEqual([
       'rewards',
       'safety',
+      'tags',
       'moderator',
       'analytics',
       'roles',

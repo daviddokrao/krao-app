@@ -122,6 +122,7 @@ export type CommonNavigatorParams = {
   AdminHub: undefined
   AdminRoles: undefined
   AdminAuditLog: undefined
+  AdminTags: undefined
   GateModeration: undefined
   MiniAppsAdmin: undefined
   MiniApps: undefined
